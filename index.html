@@ -152,6 +152,23 @@
                 visibility: visible !important;
                 color: #000000 !important;
             }
+            body:not(.printing-report):not(.printing-payslip) #receipt-qris-section:not(.hidden) {
+                display: block !important;
+                visibility: visible !important;
+                text-align: center !important;
+            }
+            body:not(.printing-report):not(.printing-payslip) #receipt-qris-img {
+                display: block !important;
+                visibility: visible !important;
+                width: 40mm !important;
+                max-width: 100% !important;
+                height: auto !important;
+                margin: 4px auto !important;
+                object-fit: contain !important;
+                filter: grayscale(100%) contrast(155%);
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
 
             body.printing-report #analysis-report-printable,
             body.printing-report #analysis-report-printable * { visibility: visible; }
@@ -333,14 +350,14 @@
                         </div>
                     </a>
 
-                    <a href="javascript:void(0)" onclick="navigate('expenses')" class="nav-item non-karyawan flex items-center justify-between px-3.5 py-2.5 rounded-xl text-teal-100/85 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-view="expenses">
+                    <a href="javascript:void(0)" onclick="navigate('expenses')" class="nav-item admin-only flex items-center justify-between px-3.5 py-2.5 rounded-xl text-teal-100/85 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-view="expenses">
                         <div class="flex items-center gap-3">
                             <i class="fas fa-wallet w-5 text-center"></i>
                             <span>Pengeluaran</span>
                         </div>
                     </a>
 
-                    <a href="javascript:void(0)" onclick="navigate('modalcash')" class="nav-item non-karyawan flex items-center justify-between px-3.5 py-2.5 rounded-xl text-teal-100/85 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-view="modalcash">
+                    <a href="javascript:void(0)" onclick="navigate('modalcash')" class="nav-item admin-only flex items-center justify-between px-3.5 py-2.5 rounded-xl text-teal-100/85 hover:bg-white/10 hover:text-white transition-all text-sm font-medium" data-view="modalcash">
                         <div class="flex items-center gap-3">
                             <i class="fas fa-coins w-5 text-center"></i>
                             <span>Modal Cash</span>
@@ -719,7 +736,8 @@
                 <section id="view-products" class="view-section">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-3">
                         <div>
-                            <p class="text-sm text-gray-500">Kelola daftar menu, stok, master kategori, serta HPP &amp; harga jual (varian <b>Hot</b> &amp; <b>Ice</b> diambil dari Kalkulator HPP).</p>
+                            <p class="admin-only text-sm text-gray-500">Kelola daftar menu, stok, master kategori, serta HPP &amp; harga jual (varian <b>Hot</b> &amp; <b>Ice</b> diambil dari Kalkulator HPP).</p>
+                            <p class="kasir-only text-sm text-gray-500">Kelola daftar menu, stok, master kategori, serta harga jual produk.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="btn-bulk-delete-products" onclick="openDeleteProductModal(state.selectedProductIds)" class="hidden bg-red-50 text-red-600 border border-red-200 px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-red-600 hover:text-white transition flex items-center gap-2 shadow-2xs">
@@ -784,9 +802,9 @@
                                                 <th class="py-3.5 px-4 font-semibold">Nama Produk</th>
                                                 <th class="py-3.5 px-4 font-semibold">Kategori</th>
                                                 <th class="py-3.5 px-4 font-semibold">Varian</th>
-                                                <th class="py-3.5 px-4 font-semibold">HPP (Modal)</th>
+                                                <th class="py-3.5 px-4 font-semibold admin-only">HPP (Modal)</th>
                                                 <th class="py-3.5 px-4 font-semibold">Harga Jual</th>
-                                                <th class="py-3.5 px-4 font-semibold">Margin</th>
+                                                <th class="py-3.5 px-4 font-semibold admin-only">Margin</th>
                                                 <th class="py-3.5 px-4 font-semibold text-center">Stok</th>
                                                 <th class="py-3.5 px-4 font-semibold text-center">Aksi</th>
                                             </tr>
@@ -999,8 +1017,8 @@
                 <!-- ==================== 5. REPORTS VIEW ==================== -->
                 <section id="view-reports" class="view-section">
                     <div class="flex flex-col gap-4">
-                        <!-- Banner Hari Operasional Aktif & Tombol Tutup Transaksi Manual -->
-                        <div class="bg-white p-4 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-sidebar flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <!-- Banner Hari Operasional Aktif & Tombol Tutup Transaksi Manual (Khusus Owner) -->
+                        <div class="admin-only bg-white p-4 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-sidebar flex flex-col md:flex-row md:items-center justify-between gap-3">
                             <div class="flex items-start sm:items-center gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-teal-50 text-sidebar flex items-center justify-center shrink-0">
                                     <i class="fas fa-calendar-check text-base"></i>
@@ -1041,7 +1059,7 @@
                                 <span>Riwayat Pembatalan</span>
                                 <span id="tab-count-cancelled" class="bg-red-100 text-red-600 px-1.5 py-0.5 rounded-md text-[10px]">0</span>
                             </button>
-                            <button onclick="setReportTab('closing')" class="rep-tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition text-gray-500 hover:bg-gray-100 flex items-center justify-center gap-2" data-tab="closing">
+                            <button onclick="setReportTab('closing')" class="admin-only rep-tab-btn flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition text-gray-500 hover:bg-gray-100 flex items-center justify-center gap-2" data-tab="closing">
                                 <i class="fas fa-book"></i>
                                 <span>Riwayat Tutup Buku</span>
                                 <span id="tab-count-closing" class="bg-teal-100 text-sidebar px-1.5 py-0.5 rounded-md text-[10px]">0</span>
@@ -1053,9 +1071,9 @@
                         <div class="bg-white p-3.5 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
                             <div class="flex flex-wrap items-center gap-2">
                                 <button onclick="setReportFilter('today')" class="rep-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-sidebar text-white shadow-sm" data-filter="today">Hari Ini</button>
-                                <button onclick="setReportFilter('yesterday')" class="rep-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-500 hover:bg-gray-200" data-filter="yesterday">Kemarin</button>
-                                <button onclick="setReportFilter('all')" class="rep-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-500 hover:bg-gray-200" data-filter="all">Semua</button>
-                                <div class="flex items-center gap-2 bg-gray-50 px-2.5 py-1 rounded-xl border border-gray-200 ml-0 sm:ml-1">
+                                <button onclick="setReportFilter('yesterday')" class="admin-only rep-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-500 hover:bg-gray-200" data-filter="yesterday">Kemarin</button>
+                                <button onclick="setReportFilter('all')" class="admin-only rep-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-gray-100 text-gray-500 hover:bg-gray-200" data-filter="all">Semua</button>
+                                <div class="admin-only flex items-center gap-2 bg-gray-50 px-2.5 py-1 rounded-xl border border-gray-200 ml-0 sm:ml-1">
                                     <i class="far fa-calendar-alt text-gray-400 text-xs"></i>
                                     <input type="date" id="report-date-picker" onchange="setReportFilter('date', this.value)" class="bg-transparent text-xs font-semibold text-gray-700 outline-none cursor-pointer">
                                 </div>
@@ -1063,17 +1081,17 @@
                             <div class="flex items-center justify-between lg:justify-end gap-3">
                                 <div id="report-summary-pill" class="text-xs font-semibold bg-teal-50 text-sidebar px-3 py-2 rounded-xl">
                                     <span id="report-summary-label">Hari Ini</span>:
-                                    <span id="report-summary-count" class="font-extrabold">0</span> Trx &bull;
-                                    <span id="report-summary-total" class="font-extrabold">Rp 0</span>
+                                    <span id="report-summary-count" class="font-extrabold">0</span> Trx
+                                    <span class="admin-only">&bull; <span id="report-summary-total" class="font-extrabold">Rp 0</span></span>
                                 </div>
-                                <button onclick="exportTransactionsCSV()" class="bg-white border border-gray-200 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-gray-50 transition flex items-center gap-1.5 shadow-xs shrink-0">
+                                <button onclick="exportTransactionsCSV()" class="admin-only bg-white border border-gray-200 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-gray-50 transition flex items-center gap-1.5 shadow-xs shrink-0">
                                     <i class="fas fa-file-csv text-accent-teal text-sm"></i> Export CSV
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Ringkasan & Pemisah Dana per Metode Pembayaran -->
-                        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                        <!-- Ringkasan & Pemisah Dana per Metode Pembayaran (Khusus Owner) -->
+                        <div class="admin-only grid grid-cols-2 lg:grid-cols-5 gap-3">
                             <!-- Total Pengeluaran -->
                             <button type="button" onclick="navigate('expenses')" title="Klik untuk kelola catatan Pengeluaran" class="text-left bg-white p-3.5 rounded-2xl border-2 border-gray-100 shadow-xs transition hover:border-red-300 hover:shadow-sm">
                                 <div class="flex items-center justify-between mb-1.5">
@@ -1813,6 +1831,21 @@
                                     </div>
                                 </div>
 
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">Barcode QRIS (Tampil di Lembar Resi)</label>
+                                    <div class="flex flex-col sm:flex-row items-start gap-5">
+                                        <div id="setting-qris-preview" class="w-24 h-24 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-contain bg-no-repeat bg-center shrink-0 p-1">
+                                            <i class="fas fa-qrcode text-3xl text-gray-400" id="setting-qris-icon"></i>
+                                        </div>
+                                        <div class="flex-1 w-full">
+                                            <p class="text-xs text-gray-500 mb-2.5">Unggah gambar QRIS toko (JPG/PNG). Barcode QRIS akan otomatis tercetak di bagian bawah resi (termasuk cetak Bluetooth ESC/POS).</p>
+                                            <input type="file" id="setting-shop-qris" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 transition cursor-pointer">
+                                            <input type="hidden" id="setting-shop-qris-base64">
+                                            <button type="button" onclick="removeSettingQris()" class="mt-2.5 text-xs text-red-500 hover:text-red-700 font-semibold flex items-center gap-1"><i class="fas fa-trash"></i> Hapus Barcode QRIS</button>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <hr class="border-gray-100">
 
                                 <button onclick="saveSettings()" class="w-full py-3 bg-sidebar hover:bg-sidebar-dark text-white rounded-xl font-bold transition shadow-sm flex items-center justify-center gap-2 text-sm">
@@ -1857,7 +1890,7 @@
                                         <span class="text-xs font-extrabold text-orange-700 uppercase tracking-wider flex items-center gap-1.5">
                                             <i class="fas fa-cash-register"></i> Portal Kasir
                                         </span>
-                                        <span class="text-[10px] font-bold bg-accent-orange text-white px-2 py-0.5 rounded-md">POS, Produk, Trx &amp; Biaya</span>
+                                        <span class="text-[10px] font-bold bg-accent-orange text-white px-2 py-0.5 rounded-md">POS, Produk, Trx &amp; Absensi (Non-Keuangan)</span>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Tampilan Kasir</label>
@@ -2019,9 +2052,9 @@
                     <i class="fas fa-receipt text-lg"></i>
                     <span class="text-[10px]">Transaksi</span>
                 </button>
-                <button onclick="navigate('expenses')" class="kasir-only mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-gray-400 font-semibold" data-view="expenses">
-                    <i class="fas fa-wallet text-lg"></i>
-                    <span class="text-[10px]">Biaya</span>
+                <button onclick="navigate('attendance')" class="kasir-only mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-gray-400 font-semibold" data-view="attendance">
+                    <i class="fas fa-camera text-lg"></i>
+                    <span class="text-[10px]">Absensi</span>
                 </button>
                 <button onclick="navigate('attendance')" class="karyawan-only mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-sidebar font-semibold" data-view="attendance">
                     <i class="fas fa-camera text-lg"></i>
@@ -2138,6 +2171,11 @@
                         <div class="flex justify-between"><span>Metode</span><span id="receipt-method">Cash</span></div>
                         <div class="flex justify-between"><span>Tunai</span><span id="receipt-cash">Rp 0</span></div>
                         <div class="flex justify-between font-bold"><span>Kembali</span><span id="receipt-change">Rp 0</span></div>
+                    </div>
+
+                    <div id="receipt-qris-section" class="hidden border-t border-dashed border-gray-400 pt-3 mb-4 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-wider mb-1.5">Scan QRIS Untuk Pembayaran</div>
+                        <img id="receipt-qris-img" src="" alt="Barcode QRIS" class="w-36 max-w-full h-auto mx-auto object-contain rounded border border-gray-200 p-1 bg-white">
                     </div>
 
                     <div class="text-center text-[10px] text-gray-500">
@@ -2420,14 +2458,14 @@
                         <input type="checkbox" id="new-prod-has-variants" onchange="toggleProductVariantFields()" class="w-4 h-4 accent-sidebar rounded cursor-pointer">
                         <div>
                             <div class="text-xs font-bold text-sidebar">Bedakan Harga Hot &amp; Ice</div>
-                            <div class="text-[10px] text-gray-500">Aktifkan untuk menu minuman (harga disinkronkan dengan Kalkulator HPP)</div>
+                            <div class="text-[10px] text-gray-500">Aktifkan untuk menu minuman dengan pilihan Hot &amp; Ice</div>
                         </div>
                     </label>
                 </div>
 
                 <!-- Input Harga Tunggal (Non-Minuman) -->
                 <div id="prod-single-price-wrap" class="grid grid-cols-2 gap-3">
-                    <div>
+                    <div class="admin-only">
                         <label class="block text-xs font-bold text-gray-600 mb-1">HPP (Modal)</label>
                         <input type="number" id="new-prod-hpp" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-accent-teal outline-none transition" placeholder="10000">
                     </div>
@@ -2443,8 +2481,8 @@
                         <div class="text-[11px] font-extrabold text-orange-700 flex items-center gap-1.5">
                             <i class="fas fa-fire"></i> Varian HOT (Panas)
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
+                        <div id="prod-hot-price-grid" class="grid grid-cols-2 gap-2.5">
+                            <div class="admin-only">
                                 <label class="block text-[11px] font-semibold text-gray-600 mb-1">HPP Hot</label>
                                 <input type="number" id="new-prod-hpp-hot" class="w-full px-3 py-2 bg-white border border-orange-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-orange-400 outline-none" placeholder="6000">
                             </div>
@@ -2459,8 +2497,8 @@
                         <div class="text-[11px] font-extrabold text-sky-700 flex items-center gap-1.5">
                             <i class="fas fa-snowflake"></i> Varian ICE (Dingin)
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
+                        <div id="prod-ice-price-grid" class="grid grid-cols-2 gap-2.5">
+                            <div class="admin-only">
                                 <label class="block text-[11px] font-semibold text-gray-600 mb-1">HPP Ice</label>
                                 <input type="number" id="new-prod-hpp-ice" class="w-full px-3 py-2 bg-white border border-sky-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-sky-400 outline-none" placeholder="7500">
                             </div>
@@ -2892,6 +2930,7 @@
         const ATTENDANCE_STORAGE_KEY = 'kopikita_attendance_v1';
         const STORE_LOC_STORAGE_KEY = 'kopikita_store_location_v1';
         const PAYROLL_ADJ_STORAGE_KEY = 'kopikita_payroll_adj_v1';
+        const SHOP_QRIS_STORAGE_KEY = 'kopikita_shop_qris_v1';
         const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycby9ykkKF8HPip2rY2iFZ2QetMF7U2o4AdDQpBMODIlYU7pv0FWG4hvljiaGarfJ6Vp8RA/exec';
         const DEFAULT_CATEGORIES = ['Coffee', 'Non-Coffee', 'Pastry', 'Dessert', 'Makanan', 'Lainnya'];
 
@@ -3001,6 +3040,7 @@
         let state = {
             shopName: 'KopiKita',
             shopLogo: null,
+            shopQris: null,
             shopAddress: 'Jl. Sudirman No. 123, Jakarta',
             shopPhone: '08123456789',
             activeBusinessDate: toLocalDateStr(new Date()),
@@ -3080,6 +3120,7 @@
         };
 
         const isCompletedTrx = (t) => !t.status || t.status === 'completed';
+        const isOwnerRole = () => Boolean(state.currentUser && state.currentUser.role === 'admin');
 
         const getActiveBusinessDate = () => {
             if (state.activeBusinessDate && /^\d{4}-\d{2}-\d{2}$/.test(state.activeBusinessDate)) {
@@ -3443,6 +3484,10 @@
             if (data.settings) {
                 if (data.settings.shopName) state.shopName = data.settings.shopName;
                 state.shopLogo = data.settings.shopLogo || null;
+                if (data.settings.shopQris !== undefined) {
+                    state.shopQris = data.settings.shopQris || null;
+                    saveLocalShopQris();
+                }
                 if (data.settings.shopAddress !== undefined) state.shopAddress = data.settings.shopAddress;
                 if (data.settings.shopPhone !== undefined) state.shopPhone = data.settings.shopPhone;
                 if (data.settings.activeBusinessDate && /^\d{4}-\d{2}-\d{2}$/.test(String(data.settings.activeBusinessDate).trim())) {
@@ -3787,6 +3832,11 @@
 
         function login(user) {
             state.currentUser = user;
+            // Reset filter laporan agar tidak membawa sisa state keuangan dari sesi sebelumnya
+            state.reportTab = 'completed';
+            state.reportFilterMode = 'today';
+            state.reportMethodFilter = 'all';
+
             document.getElementById('user-name-display').textContent = user.username;
             document.getElementById('user-role-display').textContent = user.role === 'admin'
                 ? 'Owner'
@@ -3825,6 +3875,9 @@
 
         function handleLogout() {
             state.currentUser = null;
+            state.reportTab = 'completed';
+            state.reportFilterMode = 'today';
+            state.reportMethodFilter = 'all';
             toggleMobileSidebar(false);
             const portal = document.getElementById('security-portal');
             const appShell = document.getElementById('app-shell');
@@ -3887,10 +3940,12 @@
 
         function navigate(viewId) {
             const userRole = state.currentUser ? state.currentUser.role : 'kasir';
-            const kasirAllowed = ['pos', 'products', 'reports', 'expenses', 'modalcash', 'attendance'];
+            // Kasir hanya diperkenankan mengakses POS, Daftar Produk (tanpa HPP/Margin), Transaksi operasional, dan Absensi
+            const kasirAllowed = ['pos', 'products', 'reports', 'attendance'];
             if (userRole === 'karyawan') {
                 viewId = 'attendance';
             } else if (userRole !== 'admin' && !kasirAllowed.includes(viewId)) {
+                showToast('Akses ditolak: Data HPP & informasi keuangan hanya dapat diakses oleh Owner.', 'error', 3500);
                 viewId = 'pos';
             }
 
@@ -4000,6 +4055,7 @@
         }
 
         function renderDashboard() {
+            if (!isOwnerRole()) return;
             const activeBizDate = getActiveBusinessDate();
             const realTodayStr = toLocalDateStr(new Date());
             const dashDateEl = document.getElementById('dash-date');
@@ -5296,6 +5352,14 @@
                    <div class="row bold"><span>Kembali</span><span>${formatCurrency(trx.change)}</span></div>`
                 : '';
 
+            const qrisSectionHtml = state.shopQris
+                ? `<div class="divider"></div>
+                   <div class="center" style="margin:6px 0;">
+                       <div class="bold" style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Scan QRIS Untuk Pembayaran</div>
+                       <img id="popup-receipt-qris" src="${state.shopQris}" style="width:${size === '80mm' ? '48mm' : '40mm'};max-width:100%;height:auto;object-fit:contain;margin:0 auto;display:block;filter:grayscale(100%) contrast(160%);-webkit-print-color-adjust:exact;print-color-adjust:exact;" alt="Barcode QRIS">
+                   </div>`
+                : '';
+
             return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5441,6 +5505,7 @@
         <div class="divider"></div>
         <div class="row"><span>Metode</span><span>${escapeHtml(trx.status === 'unpaid' ? 'Belum Bayar' : trx.method)}</span></div>
         ${cashDetailHtml}
+        ${qrisSectionHtml}
         <div class="footer">
             <div class="bold" style="margin-bottom:2px;">Terima kasih atas kunjungan Anda!</div>
             <div>Powered by ${escapeHtml(state.shopName)} POS</div>
@@ -5828,26 +5893,15 @@
             return merged;
         }
 
-        // Konversi logo toko (kustom / ikon default) menjadi perintah ESC/POS Raster Bit Image (GS v 0)
-        function renderShopLogoToEscPosRaster(targetSizePx = 112) {
+        // Konversi gambar (logo toko atau barcode QRIS) menjadi perintah ESC/POS Raster Bit Image (GS v 0)
+        function renderImageToEscPosRaster(src, targetSizePx = 112, useDither = true) {
             return new Promise((resolve) => {
                 try {
+                    if (!src) {
+                        resolve(null);
+                        return;
+                    }
                     const size = Math.max(48, Math.floor(targetSizePx / 8) * 8);
-                    const defaultSvgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-                        `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-                            <rect width="128" height="128" fill="#ffffff"/>
-                            <circle cx="64" cy="64" r="56" fill="none" stroke="#000000" stroke-width="6"/>
-                            <g transform="translate(28, 28) scale(3)" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
-                                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-                                <line x1="6" y1="2" x2="6" y2="4"/>
-                                <line x1="10" y1="2" x2="10" y2="4"/>
-                                <line x1="14" y1="2" x2="14" y2="4"/>
-                            </g>
-                        </svg>`
-                    );
-
-                    const src = state.shopLogo || defaultSvgDataUri;
                     const img = new Image();
                     if (!src.startsWith('data:')) {
                         img.crossOrigin = 'anonymous';
@@ -5895,18 +5949,21 @@
                                 for (let x = 0; x < canvasW; x++) {
                                     const idx = y * canvasW + x;
                                     const oldVal = gray[idx];
-                                    const newVal = oldVal < 145 ? 0 : 255;
-                                    const err = oldVal - newVal;
+                                    const threshold = useDither ? 145 : 165;
+                                    const newVal = oldVal < threshold ? 0 : 255;
 
                                     if (newVal === 0) {
                                         rasterData[y * widthBytes + (x >> 3)] |= (0x80 >> (x & 7));
                                     }
 
-                                    if (x + 1 < canvasW) gray[idx + 1] += err * (7 / 16);
-                                    if (y + 1 < canvasH) {
-                                        if (x > 0) gray[idx + canvasW - 1] += err * (3 / 16);
-                                        gray[idx + canvasW] += err * (5 / 16);
-                                        if (x + 1 < canvasW) gray[idx + canvasW + 1] += err * (1 / 16);
+                                    if (useDither) {
+                                        const err = oldVal - newVal;
+                                        if (x + 1 < canvasW) gray[idx + 1] += err * (7 / 16);
+                                        if (y + 1 < canvasH) {
+                                            if (x > 0) gray[idx + canvasW - 1] += err * (3 / 16);
+                                            gray[idx + canvasW] += err * (5 / 16);
+                                            if (x + 1 < canvasW) gray[idx + canvasW + 1] += err * (1 / 16);
+                                        }
                                     }
                                 }
                             }
@@ -5932,6 +5989,24 @@
                     resolve(null);
                 }
             });
+        }
+
+        // Konversi logo toko (kustom / ikon default) menjadi perintah ESC/POS Raster Bit Image (GS v 0)
+        function renderShopLogoToEscPosRaster(targetSizePx = 112) {
+            const defaultSvgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+                    <rect width="128" height="128" fill="#ffffff"/>
+                    <circle cx="64" cy="64" r="56" fill="none" stroke="#000000" stroke-width="6"/>
+                    <g transform="translate(28, 28) scale(3)" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <line x1="6" y1="2" x2="6" y2="4"/>
+                        <line x1="10" y1="2" x2="10" y2="4"/>
+                        <line x1="14" y1="2" x2="14" y2="4"/>
+                    </g>
+                </svg>`
+            );
+            return renderImageToEscPosRaster(state.shopLogo || defaultSvgDataUri, targetSizePx, true);
         }
 
         async function buildEscPosReceiptBytes(trx) {
@@ -6012,6 +6087,22 @@
                 pushBytes([0x1B, 0x45, 0x00]);
             }
 
+            if (state.shopQris) {
+                pushText(sep);
+                pushBytes([0x1B, 0x61, 0x01, 0x1B, 0x45, 0x01]);
+                pushText('SCAN QRIS UNTUK BAYAR');
+                pushBytes([0x1B, 0x45, 0x00]);
+                const qrisRaster = await renderImageToEscPosRaster(
+                    state.shopQris,
+                    state.receiptPaperSize === '80mm' ? 240 : 200,
+                    false
+                );
+                if (qrisRaster && qrisRaster.length > 0) {
+                    chunks.push(qrisRaster);
+                    pushBytes([0x0A]);
+                }
+            }
+
             pushText('');
             pushBytes([0x1B, 0x61, 0x01]);
             pushText('Terima kasih atas kunjungan Anda!');
@@ -6089,6 +6180,10 @@
         }
 
         function exportTransactionsCSV() {
+            if (!isOwnerRole()) {
+                showToast('Akses ditolak: Export data keuangan hanya untuk Owner.', 'error');
+                return;
+            }
             const list = getFilteredReportTransactions();
             if (list.length === 0) {
                 showToast('Tidak ada data transaksi untuk diekspor.', 'info');
@@ -6194,8 +6289,23 @@
         }
 
         function openProductModal(productId = null) {
+            const isOwner = isOwnerRole();
             const hppShortcutBtn = document.getElementById('btn-modal-open-hpp');
             const deleteModalBtn = document.getElementById('btn-modal-delete-product');
+
+            // Sesuaikan layout grid harga: 2 kolom untuk Owner (HPP + Harga Jual), 1 kolom untuk Kasir (Harga Jual saja)
+            ['prod-single-price-wrap', 'prod-hot-price-grid', 'prod-ice-price-grid'].forEach(gridId => {
+                const el = document.getElementById(gridId);
+                if (!el) return;
+                if (isOwner) {
+                    el.classList.add('grid-cols-2');
+                    el.classList.remove('grid-cols-1');
+                } else {
+                    el.classList.remove('grid-cols-2');
+                    el.classList.add('grid-cols-1');
+                }
+            });
+
             if (productId) {
                 const rawProduct = state.products.find(p => p.id === productId);
                 if (rawProduct) {
@@ -6206,11 +6316,12 @@
                     populateProductCategorySelect(product.category);
                     document.getElementById('new-prod-category').value = product.category;
                     document.getElementById('new-prod-has-variants').checked = product.hasVariants;
-                    document.getElementById('new-prod-hpp').value = product.hpp;
+                    // Jangan isi nilai HPP ke input DOM apabila bukan Owner
+                    document.getElementById('new-prod-hpp').value = isOwner ? product.hpp : '';
                     document.getElementById('new-prod-price').value = product.price;
-                    document.getElementById('new-prod-hpp-hot').value = product.hppHot;
+                    document.getElementById('new-prod-hpp-hot').value = isOwner ? product.hppHot : '';
                     document.getElementById('new-prod-price-hot').value = product.priceHot;
-                    document.getElementById('new-prod-hpp-ice').value = product.hppIce;
+                    document.getElementById('new-prod-hpp-ice').value = isOwner ? product.hppIce : '';
                     document.getElementById('new-prod-price-ice').value = product.priceIce;
                     document.getElementById('new-prod-stock').value = product.stock;
                     document.getElementById('new-prod-image').value = '';
@@ -6219,7 +6330,7 @@
                     if (deleteModalBtn) deleteModalBtn.classList.remove('hidden');
 
                     if (hppShortcutBtn) {
-                        if (state.currentUser && state.currentUser.role === 'admin') {
+                        if (isOwner) {
                             hppShortcutBtn.classList.remove('hidden');
                         } else {
                             hppShortcutBtn.classList.add('hidden');
@@ -6276,7 +6387,11 @@
                 return;
             }
 
+            const isOwner = isOwnerRole();
             const editId = document.getElementById('edit-prod-id').value;
+            const existingRaw = editId ? state.products.find(p => p.id === editId) : null;
+            const existingNorm = existingRaw ? normalizeProduct(existingRaw) : null;
+
             const name = document.getElementById('new-prod-name').value.trim();
             const category = document.getElementById('new-prod-category').value;
             const hasVariants = Boolean(document.getElementById('new-prod-has-variants')?.checked);
@@ -6286,23 +6401,41 @@
             let hpp = 0, price = 0, hppHot = 0, priceHot = 0, hppIce = 0, priceIce = 0;
 
             if (hasVariants) {
-                hppHot = parseInt(document.getElementById('new-prod-hpp-hot').value, 10);
                 priceHot = parseInt(document.getElementById('new-prod-price-hot').value, 10);
-                hppIce = parseInt(document.getElementById('new-prod-hpp-ice').value, 10);
                 priceIce = parseInt(document.getElementById('new-prod-price-ice').value, 10);
-
-                if (!name || isNaN(hppHot) || isNaN(priceHot) || isNaN(hppIce) || isNaN(priceIce) || isNaN(stock)) {
-                    showToast('Harap isi HPP & Harga Jual untuk varian Hot & Ice serta Stok!', 'error');
-                    return;
+                if (isOwner) {
+                    hppHot = parseInt(document.getElementById('new-prod-hpp-hot').value, 10);
+                    hppIce = parseInt(document.getElementById('new-prod-hpp-ice').value, 10);
+                    if (!name || isNaN(hppHot) || isNaN(priceHot) || isNaN(hppIce) || isNaN(priceIce) || isNaN(stock)) {
+                        showToast('Harap isi HPP & Harga Jual untuk varian Hot & Ice serta Stok!', 'error');
+                        return;
+                    }
+                } else {
+                    if (!name || isNaN(priceHot) || isNaN(priceIce) || isNaN(stock)) {
+                        showToast('Harap isi Harga Jual untuk varian Hot & Ice serta Stok!', 'error');
+                        return;
+                    }
+                    // Pertahankan HPP asli yang diatur Owner
+                    hppHot = existingNorm ? existingNorm.hppHot : 0;
+                    hppIce = existingNorm ? existingNorm.hppIce : 0;
                 }
                 hpp = hppHot;
                 price = priceHot;
             } else {
-                hpp = parseInt(document.getElementById('new-prod-hpp').value, 10);
                 price = parseInt(document.getElementById('new-prod-price').value, 10);
-                if (!name || isNaN(hpp) || isNaN(price) || isNaN(stock)) {
-                    showToast('Harap isi semua kolom dengan benar!', 'error');
-                    return;
+                if (isOwner) {
+                    hpp = parseInt(document.getElementById('new-prod-hpp').value, 10);
+                    if (!name || isNaN(hpp) || isNaN(price) || isNaN(stock)) {
+                        showToast('Harap isi semua kolom dengan benar!', 'error');
+                        return;
+                    }
+                } else {
+                    if (!name || isNaN(price) || isNaN(stock)) {
+                        showToast('Harap isi Nama Produk, Harga Jual, dan Stok dengan benar!', 'error');
+                        return;
+                    }
+                    // Pertahankan HPP asli yang diatur Owner
+                    hpp = existingNorm ? existingNorm.hpp : 0;
                 }
                 hppHot = hpp;
                 priceHot = price;
@@ -6359,7 +6492,7 @@
             }
 
             if (savedProduct) {
-                gasCall('saveProduct', savedProduct);
+                gasCall('saveProduct', { ...savedProduct, preserveHpp: !isOwner && Boolean(editId) });
                 if (state.productCategoryFilter !== 'Semua') {
                     state.productCategoryFilter = savedProduct.category;
                 }
@@ -6369,7 +6502,7 @@
             renderProducts();
             renderPOS();
             updateGlobalBadges();
-            if (state.activeView === 'hpp') initHppView();
+            if (state.activeView === 'hpp' && isOwner) initHppView();
         }
 
         function setProductCategoryFilter(category) {
@@ -7032,12 +7165,13 @@
                 const emptyMsg = searchQuery
                     ? `Produk "${escapeHtml(searchQuery)}" tidak ditemukan pada kategori ${escapeHtml(state.productCategoryFilter)}.`
                     : `Belum ada produk pada kategori ${escapeHtml(state.productCategoryFilter)}.`;
-                tbody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-gray-400 font-medium">${emptyMsg}</td></tr>`;
+                const colSpan = isOwnerRole() ? 11 : 9;
+                tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-10 text-center text-gray-400 font-medium">${emptyMsg}</td></tr>`;
                 updateBulkDeleteProductsUI();
                 return;
             }
 
-            const isOwner = state.currentUser && state.currentUser.role === 'admin';
+            const isOwner = isOwnerRole();
 
             tbody.innerHTML = filteredProducts.map(rawP => {
                 const p = normalizeProduct(rawP);
@@ -7093,9 +7227,9 @@
                     <td class="py-3 px-4 font-bold text-gray-800">${escapeHtml(p.name)}</td>
                     <td class="py-3 px-4"><span class="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs font-semibold">${escapeHtml(p.category)}</span></td>
                     <td class="py-3 px-4">${variantColHtml}</td>
-                    <td class="py-3 px-4">${hppColHtml}</td>
+                    ${isOwner ? `<td class="py-3 px-4">${hppColHtml}</td>` : ''}
                     <td class="py-3 px-4">${priceColHtml}</td>
-                    <td class="py-3 px-4">${marginColHtml}</td>
+                    ${isOwner ? `<td class="py-3 px-4">${marginColHtml}</td>` : ''}
                     <td class="py-3 px-4 text-center">
                         <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${p.stock <= 10 ? 'bg-red-100 text-red-600' : 'bg-teal-100 text-sidebar'}">${p.stock}</span>
                     </td>
@@ -7167,6 +7301,10 @@
         }
 
         function setReportTab(tab) {
+            if (!isOwnerRole() && tab === 'closing') {
+                showToast('Akses ditolak: Riwayat Tutup Buku hanya dapat diakses oleh Owner.', 'error');
+                return;
+            }
             state.reportTab = tab;
             if (tab === 'unpaid' || tab === 'closing') {
                 state.reportMethodFilter = 'all';
@@ -7177,6 +7315,10 @@
         }
 
         function setReportFilter(mode, customDate = null) {
+            if (!isOwnerRole() && mode !== 'today') {
+                showToast('Akses ditolak: Riwayat transaksi historis hanya dapat diakses oleh Owner.', 'error');
+                mode = 'today';
+            }
             state.reportFilterMode = mode;
             document.querySelectorAll('.rep-filter-btn').forEach(btn => {
                 if (btn.dataset.filter === mode) {
@@ -7207,9 +7349,11 @@
 
         function getTabAndDateFilteredTransactions() {
             const targetTab = state.reportTab || 'completed';
-            const targetDate = state.reportFilterMode === 'all'
-                ? null
-                : (state.reportSelectedDate || getActiveBusinessDate());
+            const isOwner = isOwnerRole();
+            // Untuk Kasir: Pesanan Belum Bayar tampil semua agar tagihan belum lunas bisa dibayar; tab lainnya hanya Hari Ini
+            const targetDate = !isOwner
+                ? (targetTab === 'unpaid' ? null : getActiveBusinessDate())
+                : (state.reportFilterMode === 'all' ? null : (state.reportSelectedDate || getActiveBusinessDate()));
 
             return state.transactions.filter(t => {
                 const status = t.status || 'completed';
@@ -7251,6 +7395,13 @@
             const tbody = document.getElementById('transaction-table-body');
             if (!tbody) return;
 
+            const isOwner = isOwnerRole();
+            if (!isOwner) {
+                if (state.reportTab === 'closing') state.reportTab = 'completed';
+                state.reportFilterMode = 'today';
+                state.reportMethodFilter = 'all';
+            }
+
             updateOperationalDayBanner();
 
             const activeBizDate = getActiveBusinessDate();
@@ -7276,14 +7427,16 @@
                 closingSection?.classList.add('hidden');
             }
 
-            const dateFilterStr = state.reportFilterMode === 'all'
+            const dateFilterStr = (!isOwner && state.reportTab === 'unpaid')
                 ? null
-                : (state.reportSelectedDate || activeBizDate);
+                : (state.reportFilterMode === 'all' ? null : (state.reportSelectedDate || activeBizDate));
             const dateMatchedTrx = dateFilterStr
                 ? state.transactions.filter(t => getTrxBusinessDate(t) === dateFilterStr)
                 : state.transactions;
             const completedList = dateMatchedTrx.filter(isCompletedTrx);
-            const unpaidList = dateMatchedTrx.filter(t => t.status === 'unpaid');
+            const unpaidList = !isOwner
+                ? state.transactions.filter(t => t.status === 'unpaid')
+                : dateMatchedTrx.filter(t => t.status === 'unpaid');
             const cancelledList = dateMatchedTrx.filter(t => t.status === 'cancelled');
 
             const badgeComp = document.getElementById('tab-count-completed');
@@ -7376,7 +7529,8 @@
 
             document.getElementById('report-summary-label').textContent = tabPrefix + methodSuffix;
             document.getElementById('report-summary-count').textContent = filtered.length;
-            document.getElementById('report-summary-total').textContent = formatCurrency(totalNominal);
+            const summaryTotalEl = document.getElementById('report-summary-total');
+            if (summaryTotalEl) summaryTotalEl.textContent = isOwner ? formatCurrency(totalNominal) : '';
 
             if (filtered.length === 0) {
                 let emptyText = `Tidak ada transaksi${methodSuffix} pada ${summaryLabel}.`;
@@ -7498,6 +7652,10 @@
         }
 
         function openCloseBusinessDayModal() {
+            if (!isOwnerRole()) {
+                showToast('Akses ditolak: Tutup Transaksi & rekap keuangan hanya dapat diakses oleh Owner.', 'error');
+                return;
+            }
             const bizDate = getActiveBusinessDate();
             const summary = computeClosingSummary(bizDate);
             state.closingDraftSummary = summary;
@@ -8158,6 +8316,7 @@
         }
 
         function initHppView() {
+            if (!isOwnerRole()) return;
             const select = document.getElementById('hpp-product-select');
             if (!select) return;
 
@@ -8333,6 +8492,10 @@
         }
 
         function saveHppToProduct() {
+            if (!isOwnerRole()) {
+                showToast('Akses ditolak: Data HPP hanya dapat diubah oleh Owner.', 'error');
+                return;
+            }
             if (!state.hppCurrentProductId) return;
             const idx = state.products.findIndex(p => p.id === state.hppCurrentProductId);
             if (idx === -1) return;
@@ -8498,6 +8661,7 @@
 
         // --- EXPENSES LOGIC ---
         function renderExpenses() {
+            if (!isOwnerRole()) return;
             const tbody = document.getElementById('expense-table-body');
             if (!document.getElementById('exp-date').value) {
                 document.getElementById('exp-date').value = getActiveBusinessDate();
@@ -8529,6 +8693,10 @@
         }
 
         function addExpense() {
+            if (!isOwnerRole()) {
+                showToast('Akses ditolak: Data pengeluaran hanya dapat diakses oleh Owner.', 'error');
+                return;
+            }
             const date = document.getElementById('exp-date').value;
             const desc = document.getElementById('exp-desc').value.trim();
             const category = document.getElementById('exp-category').value;
@@ -8550,6 +8718,7 @@
         }
 
         function deleteExpense(index) {
+            if (!isOwnerRole()) return;
             const removed = state.expenses.splice(index, 1)[0];
             if (removed && removed.id) {
                 gasCall('deleteExpense', removed.id);
@@ -8564,6 +8733,7 @@
         }
 
         function renderModalCash() {
+            if (!isOwnerRole()) return;
             const tbody = document.getElementById('modalcash-table-body');
             const dateInput = document.getElementById('mc-date');
             const todayStr = getActiveBusinessDate();
@@ -8612,6 +8782,10 @@
         }
 
         function addCashModal() {
+            if (!isOwnerRole()) {
+                showToast('Akses ditolak: Data Modal Cash hanya dapat diakses oleh Owner.', 'error');
+                return;
+            }
             const date = document.getElementById('mc-date').value;
             const desc = document.getElementById('mc-desc').value.trim() || 'Modal Cash Awal Kembalian';
             const amount = parseInt(document.getElementById('mc-amount').value, 10);
@@ -8639,6 +8813,7 @@
         }
 
         function deleteCashModal(index) {
+            if (!isOwnerRole()) return;
             const removed = state.cashModals.splice(index, 1)[0];
             if (removed && removed.id) {
                 gasCall('deleteCashModal', removed.id);
@@ -8649,6 +8824,7 @@
 
         // --- ANALYSIS LOGIC ---
         function setAnalysisFilter(type) {
+            if (!isOwnerRole()) return;
             state.analysisFilterType = type;
             document.querySelectorAll('.ana-filter-btn').forEach(btn => {
                 if (btn.dataset.filter === type) {
@@ -8692,6 +8868,7 @@
         }
 
         function renderAnalysis() {
+            if (!isOwnerRole()) return;
             let totalOmzet = 0;
             let totalHPP = 0;
             const productStats = {};
@@ -8771,6 +8948,10 @@
         }
 
         function openAnalysisReportModal() {
+            if (!isOwnerRole()) {
+                showToast('Akses ditolak: Laporan Analisa Bisnis hanya dapat diakses oleh Owner.', 'error');
+                return;
+            }
             const filterType = state.analysisFilterType;
             const filteredTransactions = state.transactions.filter(trx => isCompletedTrx(trx) && isDateInRange(getTrxBusinessDate(trx), filterType));
             const filteredExpenses = state.expenses.filter(exp => isDateInRange(exp.date, filterType));
@@ -8873,6 +9054,24 @@
         }
 
         // --- SETTINGS LOGIC ---
+        function loadLocalShopQris() {
+            try {
+                const saved = localStorage.getItem(SHOP_QRIS_STORAGE_KEY);
+                if (saved) state.shopQris = saved;
+            } catch (e) {
+                // Abaikan jika localStorage dibatasi
+            }
+        }
+
+        function saveLocalShopQris() {
+            try {
+                if (state.shopQris) localStorage.setItem(SHOP_QRIS_STORAGE_KEY, state.shopQris);
+                else localStorage.removeItem(SHOP_QRIS_STORAGE_KEY);
+            } catch (e) {
+                // Abaikan jika localStorage dibatasi
+            }
+        }
+
         function renderSettings() {
             document.getElementById('setting-shop-name').value = state.shopName;
             document.getElementById('setting-shop-address').value = state.shopAddress || '';
@@ -8886,6 +9085,18 @@
                 document.getElementById('setting-logo-preview').style.backgroundImage = 'none';
                 document.getElementById('setting-logo-icon').style.display = 'block';
                 document.getElementById('setting-shop-logo').value = '';
+            }
+
+            if (state.shopQris) {
+                document.getElementById('setting-shop-qris-base64').value = state.shopQris;
+                document.getElementById('setting-qris-preview').style.backgroundImage = `url(${state.shopQris})`;
+                document.getElementById('setting-qris-icon').style.display = 'none';
+            } else {
+                document.getElementById('setting-shop-qris-base64').value = '';
+                document.getElementById('setting-qris-preview').style.backgroundImage = 'none';
+                document.getElementById('setting-qris-icon').style.display = 'block';
+                const qrisInput = document.getElementById('setting-shop-qris');
+                if (qrisInput) qrisInput.value = '';
             }
 
             const ownerNameEl = document.getElementById('setting-owner-name');
@@ -8970,9 +9181,29 @@
             document.getElementById('setting-shop-logo').value = '';
         }
 
+        document.getElementById('setting-shop-qris')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                compressImageToBase64(file, 280, function(base64) {
+                    document.getElementById('setting-shop-qris-base64').value = base64;
+                    document.getElementById('setting-qris-preview').style.backgroundImage = `url(${base64})`;
+                    document.getElementById('setting-qris-icon').style.display = 'none';
+                    showToast('Barcode QRIS siap. Klik "Simpan Pengaturan Toko" untuk menerapkan ke resi.', 'info');
+                });
+            }
+        });
+
+        function removeSettingQris() {
+            document.getElementById('setting-shop-qris-base64').value = '';
+            document.getElementById('setting-qris-preview').style.backgroundImage = 'none';
+            document.getElementById('setting-qris-icon').style.display = 'block';
+            const qrisInput = document.getElementById('setting-shop-qris');
+            if (qrisInput) qrisInput.value = '';
+        }
+
         function saveSettings() {
             if (state.isCompressingImage) {
-                showToast('Sedang memproses logo, tunggu sebentar lalu klik Simpan lagi.', 'info');
+                showToast('Sedang memproses gambar, tunggu sebentar lalu klik Simpan lagi.', 'info');
                 return;
             }
 
@@ -8980,6 +9211,7 @@
             const newAddress = document.getElementById('setting-shop-address').value.trim();
             const newPhone = document.getElementById('setting-shop-phone').value.trim();
             const newLogo = document.getElementById('setting-shop-logo-base64').value;
+            const newQris = document.getElementById('setting-shop-qris-base64')?.value || '';
 
             if (!newName) {
                 showToast('Nama toko tidak boleh kosong', 'error');
@@ -8990,11 +9222,14 @@
             state.shopAddress = newAddress;
             state.shopPhone = newPhone;
             state.shopLogo = newLogo || null;
+            state.shopQris = newQris || null;
+            saveLocalShopQris();
             updateBrandingUI();
 
             gasCall('saveSettings', {
                 shopName: state.shopName,
                 shopLogo: state.shopLogo || '',
+                shopQris: state.shopQris || '',
                 shopAddress: state.shopAddress,
                 shopPhone: state.shopPhone
             });
@@ -9047,37 +9282,50 @@
             updateLogoImages('sidebar-logo-img', 'sidebar-logo-icon');
             updateLogoImages('receipt-logo-img', 'receipt-logo-icon');
             updateLogoImages('portal-logo-img', 'portal-logo-icon');
+
+            const receiptQrisSection = document.getElementById('receipt-qris-section');
+            const receiptQrisImg = document.getElementById('receipt-qris-img');
+            if (receiptQrisSection && receiptQrisImg) {
+                if (state.shopQris) {
+                    receiptQrisImg.src = state.shopQris;
+                    receiptQrisSection.classList.remove('hidden');
+                } else {
+                    receiptQrisImg.src = '';
+                    receiptQrisSection.classList.add('hidden');
+                }
+            }
         }
 
-        // ==================== HR, ABSENSI SELFIE + GPS (MAX 20M) & SLIP GAJI OTOMATIS ====================
+        // --- HR, ABSENSI SELFIE + GPS (MAX 20M) & MANAJEMEN KARYAWAN ---
         function loadLocalHrData() {
             try {
-                const rawEmp = localStorage.getItem(EMPLOYEES_STORAGE_KEY);
-                if (rawEmp) {
-                    const parsed = JSON.parse(rawEmp);
-                    if (Array.isArray(parsed)) state.employees = parsed;
+                const rawEmps = localStorage.getItem(EMPLOYEES_STORAGE_KEY);
+                if (rawEmps) {
+                    const parsed = JSON.parse(rawEmps);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        state.employees = parsed;
+                    }
                 }
                 const rawAtt = localStorage.getItem(ATTENDANCE_STORAGE_KEY);
                 if (rawAtt) {
-                    const parsed = JSON.parse(rawAtt);
-                    if (Array.isArray(parsed)) state.attendanceLogs = parsed;
+                    const parsedAtt = JSON.parse(rawAtt);
+                    if (Array.isArray(parsedAtt)) {
+                        state.attendanceLogs = parsedAtt;
+                    }
                 }
                 const rawLoc = localStorage.getItem(STORE_LOC_STORAGE_KEY);
                 if (rawLoc) {
-                    const parsed = JSON.parse(rawLoc);
-                    if (parsed && typeof parsed === 'object') {
-                        state.storeLocation = {
-                            lat: parsed.lat !== null && parsed.lat !== undefined ? Number(parsed.lat) : null,
-                            lng: parsed.lng !== null && parsed.lng !== undefined ? Number(parsed.lng) : null,
-                            radius: Number(parsed.radius) || 20,
-                            label: parsed.label || 'Outlet Utama'
-                        };
+                    const parsedLoc = JSON.parse(rawLoc);
+                    if (parsedLoc && typeof parsedLoc === 'object') {
+                        state.storeLocation = { ...state.storeLocation, ...parsedLoc };
                     }
                 }
                 const rawAdj = localStorage.getItem(PAYROLL_ADJ_STORAGE_KEY);
                 if (rawAdj) {
-                    const parsed = JSON.parse(rawAdj);
-                    if (parsed && typeof parsed === 'object') state.payrollAdjustments = parsed;
+                    const parsedAdj = JSON.parse(rawAdj);
+                    if (parsedAdj && typeof parsedAdj === 'object') {
+                        state.payrollAdjustments = parsedAdj;
+                    }
                 }
             } catch (e) {
                 // Abaikan jika localStorage dibatasi
@@ -9095,17 +9343,9 @@
             }
         }
 
-        // Rumus Haversine menghitung jarak akurat dalam meter antara 2 titik koordinat GPS
-        function calculateDistanceMeters(lat1, lng1, lat2, lng2) {
-            const toRad = (deg) => (deg * Math.PI) / 180;
-            const R = 6371000;
-            const dLat = toRad(lat2 - lat1);
-            const dLng = toRad(lng2 - lng1);
-            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
-                + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2))
-                * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            return R * c;
+        function getCurrentYearMonth() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         }
 
         function formatTimeOnly(isoStr) {
@@ -9115,11 +9355,6 @@
             return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
         }
 
-        function getCurrentYearMonth() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        }
-
         function formatYearMonthLong(ym) {
             const parts = String(ym || '').split('-').map(Number);
             if (parts.length !== 2 || parts.some(isNaN)) return ym || '-';
@@ -9127,57 +9362,66 @@
             return d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
         }
 
-        // --- MENU ABSENSI (SELFIE HP + VALIDASI RADIUS TOKO 20 METER) ---
+        function calculateDistanceMeters(lat1, lng1, lat2, lng2) {
+            const R = 6371000;
+            const toRad = (deg) => (deg * Math.PI) / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLng = toRad(lng2 - lng1);
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLng / 2) * Math.sin(dLng / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return Math.round(R * c);
+        }
+
         function renderAttendanceView() {
             const todayStr = toLocalDateStr(new Date());
             const datePill = document.getElementById('att-today-date-pill');
             if (datePill) datePill.textContent = formatDateStrLong(todayStr);
 
             const updateClock = () => {
-                const el = document.getElementById('att-live-clock');
-                if (el) el.textContent = 'Waktu Lokal: ' + formatDate(new Date());
+                const clockEl = document.getElementById('att-live-clock');
+                if (clockEl) {
+                    const now = new Date();
+                    clockEl.textContent = `Waktu Saat Ini: ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+                }
             };
             updateClock();
             if (state.attClockTimer) clearInterval(state.attClockTimer);
-            state.attClockTimer = setInterval(updateClock, 15000);
+            state.attClockTimer = setInterval(updateClock, 1000);
 
-            const empSelect = document.getElementById('att-employee-select');
+            const select = document.getElementById('att-employee-select');
             const activeEmps = (state.employees || []).filter(e => e.status !== 'inactive');
-            if (empSelect) {
-                const prevVal = empSelect.value;
-                if (activeEmps.length === 0) {
-                    empSelect.innerHTML = `<option value="">Belum ada karyawan aktif</option>`;
-                } else {
-                    empSelect.innerHTML = activeEmps.map(emp =>
-                        `<option value="${escapeHtml(emp.id)}">${escapeHtml(emp.name)} (${escapeHtml(emp.role || 'Staff')})</option>`
-                    ).join('');
-                    if (prevVal && activeEmps.some(e => e.id === prevVal)) {
-                        empSelect.value = prevVal;
-                    }
+            if (select) {
+                const prevVal = select.value;
+                select.innerHTML = activeEmps.length === 0
+                    ? `<option value="">Belum ada karyawan aktif</option>`
+                    : activeEmps.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.role || 'Staff')})</option>`).join('');
+                if (prevVal && activeEmps.some(e => e.id === prevVal)) {
+                    select.value = prevVal;
                 }
             }
 
             selectAttendanceType(state.attSelectedType || 'in');
             updateAttendanceEmployeeHint();
             updateAttendanceGpsBanner();
-            renderTodayAttendanceList();
             refreshAttendanceGPS();
+            renderTodayAttendanceList();
         }
 
         function selectAttendanceType(type) {
             state.attSelectedType = type === 'out' ? 'out' : 'in';
             document.querySelectorAll('.att-type-btn').forEach(btn => {
-                btn.classList.remove('border-accent-teal', 'bg-teal-50', 'text-sidebar', 'border-accent-orange', 'bg-orange-50', 'text-orange-700', 'border-gray-100', 'bg-white', 'text-gray-500');
-                if (btn.dataset.attType === state.attSelectedType) {
-                    if (state.attSelectedType === 'in') {
-                        btn.classList.add('border-accent-teal', 'bg-teal-50', 'text-sidebar');
-                    } else {
-                        btn.classList.add('border-accent-orange', 'bg-orange-50', 'text-orange-700');
-                    }
+                const t = btn.dataset.attType;
+                btn.classList.remove('border-accent-teal', 'bg-teal-50', 'text-sidebar', 'border-orange-400', 'bg-orange-50', 'text-orange-700', 'border-gray-100', 'bg-white', 'text-gray-500');
+                if (t === state.attSelectedType) {
+                    if (t === 'in') btn.classList.add('border-accent-teal', 'bg-teal-50', 'text-sidebar');
+                    else btn.classList.add('border-orange-400', 'bg-orange-50', 'text-orange-700');
                 } else {
                     btn.classList.add('border-gray-100', 'bg-white', 'text-gray-500');
                 }
             });
+
             const lbl = document.getElementById('btn-submit-attendance-label');
             if (lbl) lbl.textContent = state.attSelectedType === 'out' ? 'Kirim Absen Pulang' : 'Kirim Absen Masuk';
         }
@@ -9185,21 +9429,23 @@
         function updateAttendanceEmployeeHint() {
             const empId = document.getElementById('att-employee-select')?.value;
             const hintEl = document.getElementById('att-employee-status-hint');
-            if (!hintEl || !empId) {
-                if (hintEl) hintEl.classList.add('hidden');
+            if (!hintEl) return;
+
+            if (!empId) {
+                hintEl.classList.add('hidden');
                 return;
             }
             const todayStr = toLocalDateStr(new Date());
-            const existing = (state.attendanceLogs || []).find(a => a.employeeId === empId && a.date === todayStr);
-            if (!existing) {
+            const rec = (state.attendanceLogs || []).find(a => a.employeeId === empId && a.date === todayStr);
+            if (!rec) {
+                hintEl.textContent = 'Status hari ini: Belum melakukan Absen Masuk.';
                 hintEl.className = 'text-xs font-semibold px-3.5 py-2 rounded-xl bg-blue-50 text-blue-700 border border-blue-100';
-                hintEl.innerHTML = '<i class="fas fa-info-circle mr-1.5"></i>Belum absen masuk hari ini. Silakan pilih <b>Absen Masuk</b>.';
-            } else if (!existing.checkOutTime) {
-                hintEl.className = 'text-xs font-semibold px-3.5 py-2 rounded-xl bg-teal-50 text-sidebar border border-teal-200';
-                hintEl.innerHTML = `<i class="fas fa-check-circle mr-1.5"></i>Sudah <b>Absen Masuk</b> pukul <b>${formatTimeOnly(existing.checkInTime)}</b>. Pilih <b>Absen Pulang</b> saat selesai shift.`;
-            } else {
+            } else if (!rec.checkOutTime) {
+                hintEl.textContent = `Sudah Absen Masuk pukul ${formatTimeOnly(rec.checkInTime)}. Silakan pilih Absen Pulang saat selesai shift.`;
                 hintEl.className = 'text-xs font-semibold px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
-                hintEl.innerHTML = `<i class="fas fa-check-double mr-1.5"></i>Absensi hari ini sudah lengkap (Masuk ${formatTimeOnly(existing.checkInTime)} &bull; Pulang ${formatTimeOnly(existing.checkOutTime)}).`;
+            } else {
+                hintEl.textContent = `Absensi hari ini sudah lengkap (Masuk ${formatTimeOnly(rec.checkInTime)} • Pulang ${formatTimeOnly(rec.checkOutTime)}).`;
+                hintEl.className = 'text-xs font-semibold px-3.5 py-2 rounded-xl bg-teal-50 text-sidebar border border-teal-200';
             }
         }
 
@@ -9210,64 +9456,75 @@
             const badgeEl = document.getElementById('att-gps-distance-badge');
             const subEl = document.getElementById('att-gps-subtitle');
             const coordsEl = document.getElementById('att-gps-coords-text');
-            const radiusLimit = Number(state.storeLocation?.radius) || 20;
+            if (!banner) return;
 
-            if (!banner || !titleEl) return;
+            const loc = state.storeLocation || { lat: null, lng: null, radius: 20, label: 'Outlet Utama' };
+            const maxRadius = Math.max(5, Number(loc.radius) || 20);
+            const hasStoreLoc = loc.lat !== null && loc.lng !== null && !isNaN(Number(loc.lat)) && !isNaN(Number(loc.lng));
 
-            const hasStoreLoc = state.storeLocation && state.storeLocation.lat !== null && state.storeLocation.lng !== null && !isNaN(state.storeLocation.lat) && !isNaN(state.storeLocation.lng);
+            banner.classList.remove('border-l-amber-400', 'border-l-emerald-500', 'border-l-red-500');
 
             if (!hasStoreLoc) {
-                banner.className = 'bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-amber-500 flex flex-col md:flex-row md:items-center justify-between gap-3';
-                iconWrap.className = 'w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0';
-                titleEl.textContent = 'Titik Koordinat Toko Belum Diatur';
-                badgeEl.className = 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 text-[10px] font-extrabold';
-                badgeEl.textContent = 'Perlu Pengaturan Owner';
-                subEl.innerHTML = `Minta Owner mengatur titik koordinat toko di menu <b>Manajemen Karyawan &rarr; Titik Koordinat Toko</b> (maksimal <b>${radiusLimit} meter</b>).`;
-                coordsEl.textContent = state.attCurrentCoords
+                banner.classList.add('border-l-amber-400');
+                if (iconWrap) iconWrap.className = 'w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0';
+                if (titleEl) titleEl.textContent = 'Titik Koordinat Toko Belum Diatur';
+                if (badgeEl) {
+                    badgeEl.textContent = 'Perlu Pengaturan Owner';
+                    badgeEl.className = 'px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 text-[10px] font-extrabold';
+                }
+                if (subEl) subEl.innerHTML = 'Owner perlu mengatur titik koordinat toko terlebih dahulu di menu <b>Manajemen Karyawan → Titik Koordinat Toko</b>.';
+                if (coordsEl) coordsEl.textContent = state.attCurrentCoords
                     ? `Koordinat Anda: ${state.attCurrentCoords.lat.toFixed(6)}, ${state.attCurrentCoords.lng.toFixed(6)}`
-                    : 'Koordinat Anda: -';
+                    : 'Koordinat Anda: Menunggu GPS...';
                 return;
             }
 
-            if (state.attGpsStatus === 'loading') {
-                banner.className = 'bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-blue-500 flex flex-col md:flex-row md:items-center justify-between gap-3';
-                iconWrap.className = 'w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0';
-                titleEl.textContent = 'Mencari Titik GPS Perangkat...';
-                badgeEl.className = 'px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 text-[10px] font-extrabold';
-                badgeEl.textContent = 'Memindai GPS';
-                subEl.innerHTML = `Memvalidasi jarak ke <b>${escapeHtml(state.storeLocation.label || 'Toko')}</b> (maksimal <b>${radiusLimit} meter</b>).`;
+            if (state.attGpsStatus === 'loading' || !state.attCurrentCoords) {
+                banner.classList.add('border-l-amber-400');
+                if (iconWrap) iconWrap.className = 'w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0';
+                if (titleEl) titleEl.textContent = state.attGpsStatus === 'error' ? 'Gagal Mendeteksi Lokasi GPS' : 'Mendeteksi Lokasi GPS...';
+                if (badgeEl) {
+                    badgeEl.textContent = state.attGpsStatus === 'error' ? 'GPS Nonaktif' : 'Menunggu GPS';
+                    badgeEl.className = state.attGpsStatus === 'error'
+                        ? 'px-2 py-0.5 rounded-md bg-red-100 text-red-600 text-[10px] font-extrabold'
+                        : 'px-2 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[10px] font-extrabold';
+                }
+                if (subEl) subEl.innerHTML = `Pastikan GPS HP aktif dan berada maksimal <b>${maxRadius} meter</b> dari <b>${escapeHtml(loc.label || 'Outlet Utama')}</b>.`;
+                if (coordsEl) coordsEl.textContent = 'Koordinat Anda: -';
                 return;
             }
 
-            if (state.attGpsStatus === 'error' || !state.attCurrentCoords) {
-                banner.className = 'bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-red-500 flex flex-col md:flex-row md:items-center justify-between gap-3';
-                iconWrap.className = 'w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0';
-                titleEl.textContent = 'Gagal Mendapatkan Lokasi GPS';
-                badgeEl.className = 'px-2 py-0.5 rounded-md bg-red-100 text-red-600 text-[10px] font-extrabold';
-                badgeEl.textContent = 'GPS Nonaktif / Ditolak';
-                subEl.innerHTML = `Aktifkan izin lokasi (GPS) pada browser HP Anda lalu klik tombol <b>Cek Lokasi GPS</b>.`;
-                coordsEl.textContent = `Titik Toko: ${Number(state.storeLocation.lat).toFixed(6)}, ${Number(state.storeLocation.lng).toFixed(6)}`;
-                return;
-            }
+            const dist = calculateDistanceMeters(
+                state.attCurrentCoords.lat,
+                state.attCurrentCoords.lng,
+                Number(loc.lat),
+                Number(loc.lng)
+            );
+            state.attCurrentDistance = dist;
 
-            const dist = Math.round(state.attCurrentDistance || 0);
-            const inRange = dist <= radiusLimit;
-            coordsEl.textContent = `Anda: ${state.attCurrentCoords.lat.toFixed(6)}, ${state.attCurrentCoords.lng.toFixed(6)} | Toko: ${Number(state.storeLocation.lat).toFixed(6)}, ${Number(state.storeLocation.lng).toFixed(6)}`;
-
-            if (inRange) {
-                banner.className = 'bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-emerald-500 flex flex-col md:flex-row md:items-center justify-between gap-3';
-                iconWrap.className = 'w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0';
-                titleEl.textContent = 'Lokasi Valid — Di Dalam Area Toko';
-                badgeEl.className = 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold';
-                badgeEl.textContent = `Jarak ${dist}m / Maks ${radiusLimit}m`;
-                subEl.innerHTML = `Anda berada dalam jangkauan <b>${escapeHtml(state.storeLocation.label || 'Toko')}</b>. Silakan ambil selfie untuk absensi.`;
+            const isWithin = dist <= maxRadius;
+            if (isWithin) {
+                banner.classList.add('border-l-emerald-500');
+                if (iconWrap) iconWrap.className = 'w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0';
+                if (titleEl) titleEl.textContent = `Lokasi Valid — Dalam Radius ${escapeHtml(loc.label || 'Toko')}`;
+                if (badgeEl) {
+                    badgeEl.textContent = `Jarak ${dist}m / Maks ${maxRadius}m`;
+                    badgeEl.className = 'px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-extrabold';
+                }
+                if (subEl) subEl.textContent = 'Anda berada dalam jangkauan lokasi outlet. Silakan ambil foto selfie untuk absen.';
             } else {
-                banner.className = 'bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-gray-100 border-l-4 border-l-red-500 flex flex-col md:flex-row md:items-center justify-between gap-3';
-                iconWrap.className = 'w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0';
-                titleEl.textContent = 'Di Luar Radius Absensi Toko!';
-                badgeEl.className = 'px-2 py-0.5 rounded-md bg-red-100 text-red-600 text-[10px] font-extrabold';
-                badgeEl.textContent = `Jarak ${dist}m (> ${radiusLimit}m)`;
-                subEl.innerHTML = `Absensi ditolak jika jarak melebihi <b>${radiusLimit} meter</b> dari titik koordinat toko. Dekati area toko lalu cek GPS ulang.`;
+                banner.classList.add('border-l-red-500');
+                if (iconWrap) iconWrap.className = 'w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0';
+                if (titleEl) titleEl.textContent = 'Di Luar Radius Absensi Toko!';
+                if (badgeEl) {
+                    badgeEl.textContent = `Jarak ${dist}m (Maks ${maxRadius}m)`;
+                    badgeEl.className = 'px-2 py-0.5 rounded-md bg-red-100 text-red-600 text-[10px] font-extrabold';
+                }
+                if (subEl) subEl.textContent = `Anda berada ${dist - maxRadius} meter di luar batas. Dekati area toko lalu klik "Cek Lokasi GPS".`;
+            }
+
+            if (coordsEl) {
+                coordsEl.textContent = `Koordinat Anda: ${state.attCurrentCoords.lat.toFixed(6)}, ${state.attCurrentCoords.lng.toFixed(6)} (±${Math.round(state.attCurrentCoords.accuracy || 0)}m)`;
             }
         }
 
@@ -9275,49 +9532,37 @@
             if (!navigator.geolocation) {
                 state.attGpsStatus = 'error';
                 updateAttendanceGpsBanner();
-                showToast('Browser tidak mendukung deteksi lokasi GPS.', 'error');
+                showToast('Browser tidak mendukung fitur GPS.', 'error');
                 return;
             }
+
             state.attGpsStatus = 'loading';
             updateAttendanceGpsBanner();
 
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
-                    const lat = pos.coords.latitude;
-                    const lng = pos.coords.longitude;
-                    state.attCurrentCoords = { lat, lng, accuracy: pos.coords.accuracy || 0 };
-                    if (state.storeLocation && state.storeLocation.lat !== null && state.storeLocation.lng !== null) {
-                        state.attCurrentDistance = calculateDistanceMeters(lat, lng, Number(state.storeLocation.lat), Number(state.storeLocation.lng));
-                    } else {
-                        state.attCurrentDistance = null;
-                    }
+                    state.attCurrentCoords = {
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude,
+                        accuracy: pos.coords.accuracy || 0
+                    };
                     state.attGpsStatus = 'ready';
                     updateAttendanceGpsBanner();
                 },
                 (err) => {
                     state.attGpsStatus = 'error';
-                    state.attCurrentCoords = null;
-                    state.attCurrentDistance = null;
                     updateAttendanceGpsBanner();
-                    showToast('Gagal mendeteksi GPS: ' + (err?.message || 'Izin lokasi ditolak'), 'error', 4000);
+                    showToast('Gagal mengambil lokasi GPS: ' + (err?.message || 'Izin lokasi ditolak'), 'error', 4000);
                 },
                 { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
             );
         }
 
         async function startAttendanceCamera() {
-            const video = document.getElementById('att-camera-video');
-            const preview = document.getElementById('att-selfie-preview');
-            const placeholder = document.getElementById('att-camera-placeholder');
-            const btnStart = document.getElementById('btn-start-camera');
-            const btnCapture = document.getElementById('btn-capture-selfie');
-            const btnRetake = document.getElementById('btn-retake-selfie');
-
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showToast('Kamera langsung tidak tersedia di browser ini. Gunakan tombol "Kamera HP".', 'warning', 4500);
+                showToast('Kamera langsung tidak didukung browser ini. Gunakan tombol "Kamera HP".', 'warning', 4000);
                 return;
             }
-
             try {
                 stopAttendanceCamera();
                 const stream = await navigator.mediaDevices.getUserMedia({
@@ -9325,9 +9570,18 @@
                     audio: false
                 });
                 state.attStream = stream;
+
+                const video = document.getElementById('att-camera-video');
+                const preview = document.getElementById('att-selfie-preview');
+                const placeholder = document.getElementById('att-camera-placeholder');
+                const btnStart = document.getElementById('btn-start-camera');
+                const btnCapture = document.getElementById('btn-capture-selfie');
+                const btnRetake = document.getElementById('btn-retake-selfie');
+
                 if (video) {
                     video.srcObject = stream;
                     video.classList.remove('hidden');
+                    await video.play().catch(() => {});
                 }
                 preview?.classList.add('hidden');
                 placeholder?.classList.add('hidden');
@@ -9335,17 +9589,13 @@
                 btnCapture?.classList.remove('hidden');
                 btnRetake?.classList.add('hidden');
             } catch (err) {
-                showToast('Tidak dapat membuka kamera langsung. Silakan gunakan tombol "Kamera HP".', 'warning', 4500);
+                showToast('Izin kamera ditolak atau kamera tidak tersedia. Gunakan tombol "Kamera HP".', 'error', 4500);
             }
         }
 
         function stopAttendanceCamera() {
             if (state.attStream) {
-                try {
-                    state.attStream.getTracks().forEach(track => track.stop());
-                } catch (e) {
-                    // Abaikan error stop track
-                }
+                state.attStream.getTracks().forEach(track => track.stop());
                 state.attStream = null;
             }
             const video = document.getElementById('att-camera-video');
@@ -9358,11 +9608,23 @@
         function captureAttendanceSelfie() {
             const video = document.getElementById('att-camera-video');
             const canvas = document.getElementById('att-camera-canvas');
-            if (!video || !canvas || !state.attStream) return;
+            if (!video || !canvas || !video.videoWidth) {
+                showToast('Kamera belum siap, tunggu sebentar lalu coba lagi.', 'info');
+                return;
+            }
 
-            const w = 360;
-            const ratio = video.videoHeight && video.videoWidth ? (video.videoHeight / video.videoWidth) : 0.75;
-            const h = Math.round(w * ratio);
+            const maxDim = 360;
+            let w = video.videoWidth;
+            let h = video.videoHeight;
+            if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                }
+            }
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext('2d');
@@ -9370,67 +9632,70 @@
             ctx.scale(-1, 1);
             ctx.drawImage(video, 0, 0, w, h);
 
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-            applyAttendanceSelfiePreview(dataUrl);
+            let quality = 0.72;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (dataUrl.length > 42000 && quality > 0.3) {
+                quality -= 0.1;
+                dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+
             stopAttendanceCamera();
+            setAttendanceSelfiePreview(dataUrl);
+            showToast('Foto selfie berhasil diambil!', 'success');
         }
 
         function handleAttendanceFileSelfie(e) {
-            const file = e.target?.files?.[0];
+            const file = e.target.files && e.target.files[0];
             if (!file) return;
             stopAttendanceCamera();
-            compressImageToBase64(file, 360, function(base64) {
-                applyAttendanceSelfiePreview(base64);
-                if (e.target) e.target.value = '';
+            compressImageToBase64(file, 360, (base64) => {
+                setAttendanceSelfiePreview(base64);
+                showToast('Foto selfie HP berhasil dimuat!', 'success');
             });
+            e.target.value = '';
         }
 
-        function applyAttendanceSelfiePreview(dataUrl) {
-            state.attSelfieDataUrl = dataUrl;
+        function setAttendanceSelfiePreview(dataUrl) {
+            state.attSelfieDataUrl = dataUrl || '';
             const preview = document.getElementById('att-selfie-preview');
             const placeholder = document.getElementById('att-camera-placeholder');
-            const photoStatus = document.getElementById('att-photo-status');
+            const statusBadge = document.getElementById('att-photo-status');
             const btnStart = document.getElementById('btn-start-camera');
             const btnCapture = document.getElementById('btn-capture-selfie');
             const btnRetake = document.getElementById('btn-retake-selfie');
 
-            if (preview) {
-                preview.src = dataUrl;
-                preview.classList.remove('hidden');
-            }
-            placeholder?.classList.add('hidden');
-            btnStart?.classList.add('hidden');
-            btnCapture?.classList.add('hidden');
-            btnRetake?.classList.remove('hidden');
-
-            if (photoStatus) {
-                photoStatus.textContent = 'Selfie Siap';
-                photoStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700';
+            if (state.attSelfieDataUrl) {
+                if (preview) {
+                    preview.src = state.attSelfieDataUrl;
+                    preview.classList.remove('hidden');
+                }
+                placeholder?.classList.add('hidden');
+                btnStart?.classList.add('hidden');
+                btnCapture?.classList.add('hidden');
+                btnRetake?.classList.remove('hidden');
+                if (statusBadge) {
+                    statusBadge.textContent = 'Foto Siap';
+                    statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700';
+                }
+            } else {
+                if (preview) {
+                    preview.src = '';
+                    preview.classList.add('hidden');
+                }
+                placeholder?.classList.remove('hidden');
+                btnStart?.classList.remove('hidden');
+                btnCapture?.classList.add('hidden');
+                btnRetake?.classList.add('hidden');
+                if (statusBadge) {
+                    statusBadge.textContent = 'Belum Ada Foto';
+                    statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-200 text-gray-600';
+                }
             }
         }
 
         function retakeAttendanceSelfie() {
-            state.attSelfieDataUrl = '';
-            const preview = document.getElementById('att-selfie-preview');
-            const placeholder = document.getElementById('att-camera-placeholder');
-            const photoStatus = document.getElementById('att-photo-status');
-            const btnStart = document.getElementById('btn-start-camera');
-            const btnCapture = document.getElementById('btn-capture-selfie');
-            const btnRetake = document.getElementById('btn-retake-selfie');
-
-            if (preview) {
-                preview.src = '';
-                preview.classList.add('hidden');
-            }
-            placeholder?.classList.remove('hidden');
-            btnStart?.classList.remove('hidden');
-            btnCapture?.classList.add('hidden');
-            btnRetake?.classList.add('hidden');
-
-            if (photoStatus) {
-                photoStatus.textContent = 'Belum Ada Foto';
-                photoStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-200 text-gray-600';
-            }
+            setAttendanceSelfiePreview('');
+            startAttendanceCamera();
         }
 
         function submitAttendance() {
@@ -9441,20 +9706,30 @@
                 return;
             }
 
-            if (!state.storeLocation || state.storeLocation.lat === null || state.storeLocation.lng === null) {
+            const loc = state.storeLocation || { lat: null, lng: null, radius: 20 };
+            const maxRadius = Math.max(5, Number(loc.radius) || 20);
+            if (loc.lat === null || loc.lng === null || isNaN(Number(loc.lat)) || isNaN(Number(loc.lng))) {
                 showToast('Titik koordinat toko belum diatur oleh Owner di menu Manajemen Karyawan!', 'error', 4500);
                 return;
             }
 
-            if (!state.attCurrentCoords || state.attCurrentDistance === null) {
-                showToast('Lokasi GPS belum terdeteksi! Klik "Cek Lokasi GPS" terlebih dahulu.', 'error', 4000);
+            if (!state.attCurrentCoords) {
+                showToast('Lokasi GPS Anda belum terdeteksi! Klik "Cek Lokasi GPS" dan izinkan akses lokasi.', 'error', 4000);
+                refreshAttendanceGPS();
                 return;
             }
 
-            const maxRadius = Number(state.storeLocation.radius) || 20;
-            const distMeters = Math.round(state.attCurrentDistance);
-            if (distMeters > maxRadius) {
-                showToast(`Absensi ditolak! Jarak Anda ${distMeters}m (maksimal ${maxRadius}m dari toko).`, 'error', 5000);
+            const dist = calculateDistanceMeters(
+                state.attCurrentCoords.lat,
+                state.attCurrentCoords.lng,
+                Number(loc.lat),
+                Number(loc.lng)
+            );
+            state.attCurrentDistance = dist;
+            updateAttendanceGpsBanner();
+
+            if (dist > maxRadius) {
+                showToast(`Absensi ditolak! Jarak Anda ${dist}m dari toko (maksimal ${maxRadius}m).`, 'error', 5000);
                 return;
             }
 
@@ -9465,16 +9740,18 @@
 
             const now = new Date();
             const todayStr = toLocalDateStr(now);
-            const noteVal = (document.getElementById('att-note-input')?.value || '').trim();
+            const note = (document.getElementById('att-note-input')?.value || '').trim();
+            const coordsStr = `${state.attCurrentCoords.lat.toFixed(6)},${state.attCurrentCoords.lng.toFixed(6)}`;
+
             const existingIdx = (state.attendanceLogs || []).findIndex(a => a.employeeId === emp.id && a.date === todayStr);
 
             if (state.attSelectedType === 'in') {
                 if (existingIdx > -1) {
-                    showToast(`${emp.name} sudah tercatat Absen Masuk hari ini!`, 'warning');
+                    showToast(`${emp.name} sudah melakukan Absen Masuk hari ini pukul ${formatTimeOnly(state.attendanceLogs[existingIdx].checkInTime)}.`, 'warning', 4000);
                     return;
                 }
-                const record = {
-                    id: 'ATT-' + Date.now(),
+                const newRec = {
+                    id: `ATT-${todayStr.replace(/-/g, '')}-${emp.id}-${String(now.getTime()).slice(-4)}`,
                     date: todayStr,
                     employeeId: emp.id,
                     employeeName: emp.name,
@@ -9483,127 +9760,117 @@
                     checkOutTime: '',
                     checkInPhoto: state.attSelfieDataUrl,
                     checkOutPhoto: '',
-                    checkInDistance: distMeters,
+                    checkInDistance: dist,
                     checkOutDistance: null,
-                    checkInCoords: `${state.attCurrentCoords.lat.toFixed(6)},${state.attCurrentCoords.lng.toFixed(6)}`,
+                    checkInCoords: coordsStr,
                     checkOutCoords: '',
-                    note: noteVal
+                    note: note
                 };
-                state.attendanceLogs.push(record);
+                state.attendanceLogs.push(newRec);
                 saveLocalHrData();
-                gasCall('saveAttendance', record);
-                showToast(`Absen Masuk ${emp.name} berhasil (${distMeters}m dari toko)!`, 'success');
+                gasCall('saveAttendance', newRec);
+                showToast(`Absen Masuk ${emp.name} berhasil dicatat (Jarak ${dist}m)!`, 'success');
             } else {
                 if (existingIdx === -1) {
-                    showToast(`${emp.name} belum melakukan Absen Masuk hari ini!`, 'error');
+                    showToast(`${emp.name} belum melakukan Absen Masuk hari ini!`, 'error', 4000);
                     return;
                 }
-                const existing = state.attendanceLogs[existingIdx];
-                if (existing.checkOutTime) {
-                    showToast(`${emp.name} sudah melakukan Absen Pulang hari ini.`, 'info');
-                    return;
-                }
-                existing.checkOutTime = now.toISOString();
-                existing.checkOutPhoto = state.attSelfieDataUrl;
-                existing.checkOutDistance = distMeters;
-                existing.checkOutCoords = `${state.attCurrentCoords.lat.toFixed(6)},${state.attCurrentCoords.lng.toFixed(6)}`;
-                if (noteVal) {
-                    existing.note = existing.note ? `${existing.note} | Pulang: ${noteVal}` : noteVal;
+                const rec = state.attendanceLogs[existingIdx];
+                rec.checkOutTime = now.toISOString();
+                rec.checkOutPhoto = state.attSelfieDataUrl;
+                rec.checkOutDistance = dist;
+                rec.checkOutCoords = coordsStr;
+                if (note) {
+                    rec.note = rec.note ? `${rec.note} | ${note}` : note;
                 }
                 saveLocalHrData();
-                gasCall('saveAttendance', existing);
-                showToast(`Absen Pulang ${emp.name} berhasil (${distMeters}m dari toko)!`, 'success');
+                gasCall('saveAttendance', rec);
+                showToast(`Absen Pulang ${emp.name} berhasil dicatat (Jarak ${dist}m)!`, 'success');
             }
 
             const noteInput = document.getElementById('att-note-input');
             if (noteInput) noteInput.value = '';
-            retakeAttendanceSelfie();
+            setAttendanceSelfiePreview('');
             updateAttendanceEmployeeHint();
             renderTodayAttendanceList();
             updateGlobalBadges();
         }
 
         function renderTodayAttendanceList() {
-            const container = document.getElementById('att-today-list');
-            const badge = document.getElementById('att-today-count-badge');
-            if (!container) return;
+            const listEl = document.getElementById('att-today-list');
+            const countBadge = document.getElementById('att-today-count-badge');
+            if (!listEl) return;
 
             const todayStr = toLocalDateStr(new Date());
-            const list = (state.attendanceLogs || []).filter(a => a.date === todayStr);
-            if (badge) badge.textContent = `${list.length} Hadir`;
+            const todayLogs = (state.attendanceLogs || []).filter(a => a.date === todayStr);
+            if (countBadge) countBadge.textContent = `${todayLogs.length} Hadir`;
 
-            if (list.length === 0) {
-                container.innerHTML = `
-                    <div class="py-12 text-center text-gray-400">
-                        <div class="w-14 h-14 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-2.5">
-                            <i class="fas fa-user-clock text-2xl text-gray-200"></i>
+            if (todayLogs.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center text-gray-400 py-10 flex flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center mb-2">
+                            <i class="fas fa-user-clock text-xl text-gray-300"></i>
                         </div>
-                        <p class="text-xs font-medium">Belum ada karyawan yang absen hari ini.</p>
+                        <span class="text-xs font-medium">Belum ada karyawan yang absen hari ini.</span>
                     </div>`;
                 return;
             }
 
-            container.innerHTML = [...list].reverse().map(att => {
-                const done = Boolean(att.checkOutTime);
-                return `
-                <div class="p-3.5 rounded-2xl border border-gray-100 bg-gray-50/70 flex items-center gap-3">
-                    <button type="button" onclick="openSelfiePreview('${escapeHtml(att.id)}', 'in')" class="w-12 h-12 rounded-xl overflow-hidden bg-sidebar text-white shrink-0 border border-gray-200 shadow-2xs" title="Lihat Selfie Masuk">
-                        ${att.checkInPhoto ? `<img src="${att.checkInPhoto}" class="w-full h-full object-cover" alt="Selfie">` : `<i class="fas fa-user"></i>`}
+            listEl.innerHTML = [...todayLogs].reverse().map(att => `
+                <div class="p-3 rounded-2xl bg-gray-50/80 border border-gray-100 flex items-center gap-3">
+                    <button type="button" onclick="openSelfiePreview('${escapeHtml(att.id)}', 'in')" class="w-12 h-12 rounded-xl overflow-hidden bg-gray-200 shrink-0 border border-white shadow-xs" title="Lihat Foto Selfie">
+                        ${att.checkInPhoto ? `<img src="${att.checkInPhoto}" alt="${escapeHtml(att.employeeName)}" class="w-full h-full object-cover">` : '<i class="fas fa-user text-gray-400"></i>'}
                     </button>
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-sm text-gray-800 truncate">${escapeHtml(att.employeeName)}</span>
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${done ? 'Lengkap' : 'Sedang Bertugas'}</span>
+                        <div class="font-bold text-sm text-gray-800 truncate">${escapeHtml(att.employeeName)}</div>
+                        <div class="text-[11px] text-gray-400">${escapeHtml(att.employeeRole || 'Staff')} &bull; Jarak ${att.checkInDistance ?? 0}m</div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md bg-teal-100 text-sidebar text-[10px] font-extrabold">Masuk ${formatTimeOnly(att.checkInTime)}</span>
+                            ${att.checkOutTime ? `<span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 text-[10px] font-extrabold">Pulang ${formatTimeOnly(att.checkOutTime)}</span>` : '<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-600 text-[10px] font-bold">Sedang Bertugas</span>'}
                         </div>
-                        <div class="text-[11px] text-gray-500 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                            <span><i class="fas fa-sign-in-alt text-accent-teal mr-1"></i>Masuk: <b>${formatTimeOnly(att.checkInTime)}</b> (${att.checkInDistance ?? 0}m)</span>
-                            ${att.checkOutTime ? `<span><i class="fas fa-sign-out-alt text-accent-orange mr-1"></i>Pulang: <b>${formatTimeOnly(att.checkOutTime)}</b></span>` : ''}
-                        </div>
-                        ${att.note ? `<div class="text-[10px] text-gray-400 mt-0.5 truncate">${escapeHtml(att.note)}</div>` : ''}
                     </div>
-                </div>`;
-            }).join('');
-        }
-
-        // --- MENU MANAJEMEN KARYAWAN (MASTER, REKAP ABSENSI, SLIP GAJI, KOORDINAT TOKO) ---
-        function renderEmployeesView() {
-            const ym = getCurrentYearMonth();
-            const recapMonth = document.getElementById('recap-month-filter');
-            if (recapMonth && !recapMonth.value) recapMonth.value = ym;
-            const payMonth = document.getElementById('payroll-month-filter');
-            if (payMonth && !payMonth.value) payMonth.value = ym;
-
-            updateEmployeeSummaryStats();
-            setEmployeeTab(state.empActiveTab || 'master');
+                </div>
+            `).join('');
         }
 
         function updateEmployeeSummaryStats() {
-            const activeEmps = (state.employees || []).filter(e => e.status !== 'inactive');
+            const activeCount = (state.employees || []).filter(e => e.status !== 'inactive').length;
             const todayStr = toLocalDateStr(new Date());
             const presentToday = (state.attendanceLogs || []).filter(a => a.date === todayStr).length;
-            const currentYm = document.getElementById('payroll-month-filter')?.value || getCurrentYearMonth();
+            const ym = document.getElementById('payroll-month-filter')?.value || getCurrentYearMonth();
+            const estPayroll = (state.employees || [])
+                .filter(e => e.status !== 'inactive')
+                .reduce((sum, emp) => sum + computeEmployeePayroll(emp, ym).netPay, 0);
 
-            let estTotalPayroll = 0;
-            activeEmps.forEach(emp => {
-                estTotalPayroll += computeEmployeePayroll(emp, currentYm).netPay;
-            });
+            const loc = state.storeLocation || {};
+            const hasLoc = loc.lat !== null && loc.lat !== undefined && loc.lng !== null && loc.lng !== undefined && !isNaN(Number(loc.lat)) && !isNaN(Number(loc.lng));
 
-            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            setTxt('emp-stat-active', activeEmps.length);
-            setTxt('emp-stat-present', presentToday);
-            setTxt('emp-stat-payroll', formatCurrency(estTotalPayroll));
+            const elActive = document.getElementById('emp-stat-active');
+            const elPresent = document.getElementById('emp-stat-present');
+            const elGps = document.getElementById('emp-stat-gps');
+            const elPayroll = document.getElementById('emp-stat-payroll');
 
-            const gpsEl = document.getElementById('emp-stat-gps');
-            if (gpsEl) {
-                const hasLoc = state.storeLocation && state.storeLocation.lat !== null && state.storeLocation.lng !== null;
-                if (hasLoc) {
-                    gpsEl.textContent = `Aktif (Maks ${state.storeLocation.radius || 20}m)`;
-                    gpsEl.className = 'text-sm font-extrabold text-emerald-600 mt-1.5 truncate';
-                } else {
-                    gpsEl.textContent = 'Belum Diatur';
-                    gpsEl.className = 'text-sm font-extrabold text-amber-600 mt-1.5 truncate';
-                }
+            if (elActive) elActive.textContent = activeCount;
+            if (elPresent) elPresent.textContent = presentToday;
+            if (elGps) {
+                elGps.textContent = hasLoc ? `Aktif (Maks ${loc.radius || 20}m)` : 'Belum Diatur';
+                elGps.className = hasLoc
+                    ? 'text-sm font-extrabold text-emerald-600 mt-1.5 truncate'
+                    : 'text-sm font-extrabold text-amber-600 mt-1.5 truncate';
             }
+            if (elPayroll) elPayroll.textContent = formatCurrency(estPayroll);
+        }
+
+        function renderEmployeesView() {
+            if (!isOwnerRole()) return;
+            const curYm = getCurrentYearMonth();
+            const recapMonth = document.getElementById('recap-month-filter');
+            const payMonth = document.getElementById('payroll-month-filter');
+            if (recapMonth && !recapMonth.value) recapMonth.value = curYm;
+            if (payMonth && !payMonth.value) payMonth.value = curYm;
+
+            updateEmployeeSummaryStats();
+            setEmployeeTab(state.empActiveTab || 'master');
         }
 
         function setEmployeeTab(tab) {
@@ -10189,6 +10456,7 @@
             loadLocalCategories();
             loadLocalBusinessDayState();
             loadLocalHrData();
+            loadLocalShopQris();
             initReceiptPaperSize();
             updateBrandingUI();
             updateApiConfigUI();
