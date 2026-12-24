@@ -251,6 +251,16 @@
                     </div>
                 </div>
 
+                <!-- Pilihan Akun Per Karyawan / Kasir -->
+                <div id="portal-account-wrap">
+                    <label for="portal-account-select" class="block text-xs font-bold text-gray-600 mb-1.5" id="portal-account-label">Pilih Akun Kasir</label>
+                    <div class="relative">
+                        <i class="fas fa-user-circle absolute left-3.5 top-3.5 text-gray-400 text-sm"></i>
+                        <select id="portal-account-select" onchange="handlePortalAccountChange()" class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-accent-teal focus:border-accent-teal focus:bg-white outline-none transition"></select>
+                    </div>
+                    <p id="portal-account-hint" class="text-[10px] text-gray-400 mt-1">Setiap karyawan/kasir menggunakan password akun masing-masing.</p>
+                </div>
+
                 <div>
                     <label for="portal-password-input" class="block text-xs font-bold text-gray-600 mb-1.5" id="portal-password-label">Password Portal Kasir</label>
                     <div class="relative">
@@ -666,12 +676,21 @@
 
                             <!-- Scrollable Body: Lokasi Duduk, Daftar Item, Subtotal & Promo -->
                             <div class="flex-1 overflow-y-auto min-h-0 flex flex-col">
-                                <!-- Kolom Lokasi Duduk Pelanggan -->
-                                <div class="px-3.5 py-2.5 bg-teal-50/50 border-b border-gray-100 shrink-0">
-                                    <label for="cart-seat-location" class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Lokasi Duduk Pelanggan</label>
-                                    <div class="relative">
-                                        <i class="fas fa-chair absolute left-3 top-2.5 text-sidebar text-xs"></i>
-                                        <input type="text" id="cart-seat-location" oninput="updateCartSeatLocation(this.value)" class="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-accent-teal focus:border-accent-teal outline-none transition" placeholder="Cth: Meja 5, Outdoor, Bar, Takeaway...">
+                                <!-- Kolom Lokasi Duduk & Nomor HP Pelanggan -->
+                                <div class="px-3.5 py-2.5 bg-teal-50/50 border-b border-gray-100 shrink-0 space-y-2">
+                                    <div>
+                                        <label for="cart-seat-location" class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Lokasi Duduk Pelanggan</label>
+                                        <div class="relative">
+                                            <i class="fas fa-chair absolute left-3 top-2.5 text-sidebar text-xs"></i>
+                                            <input type="text" id="cart-seat-location" oninput="updateCartSeatLocation(this.value)" class="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-accent-teal focus:border-accent-teal outline-none transition" placeholder="Cth: Meja 5, Outdoor, Bar, Takeaway...">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="cart-customer-phone" class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Nomor HP Pelanggan (Opsional)</label>
+                                        <div class="relative">
+                                            <i class="fas fa-phone-alt absolute left-3 top-2.5 text-accent-teal text-xs"></i>
+                                            <input type="tel" id="cart-customer-phone" oninput="updateCartCustomerPhone(this.value)" class="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-accent-teal focus:border-accent-teal outline-none transition" placeholder="Cth: 0812-3456-7890">
+                                        </div>
                                     </div>
                                 </div>
 
@@ -1607,6 +1626,7 @@
                                                 <th class="py-3.5 px-4 font-semibold">ID</th>
                                                 <th class="py-3.5 px-4 font-semibold">Nama Karyawan</th>
                                                 <th class="py-3.5 px-4 font-semibold">Jabatan</th>
+                                                <th class="py-3.5 px-4 font-semibold">Akses &amp; Akun</th>
                                                 <th class="py-3.5 px-4 font-semibold">Skema Gaji</th>
                                                 <th class="py-3.5 px-4 font-semibold text-right">Gaji Pokok / Harian</th>
                                                 <th class="py-3.5 px-4 font-semibold text-right">Tunjangan Tetap</th>
@@ -1957,6 +1977,16 @@
                                     Perubahan password langsung tersimpan ke sheet <b>Users</b> pada Google Sheets dan berlaku saat login berikutnya.
                                 </p>
 
+                                <div class="bg-teal-50/70 border border-teal-100 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div class="text-[11px] text-gray-600 leading-snug">
+                                        <span class="font-extrabold text-sidebar block mb-0.5"><i class="fas fa-user-lock mr-1"></i>Password Masing-Masing Karyawan &amp; Kasir</span>
+                                        Atur password unik &amp; hak akses (<b>Kasir</b> / <b>Karyawan</b>) untuk setiap orang di menu <b>Master Karyawan</b>.
+                                    </div>
+                                    <button type="button" onclick="navigate('employees')" class="px-3.5 py-2 bg-white hover:bg-sidebar text-sidebar hover:text-white border border-teal-200 rounded-xl text-xs font-bold transition shrink-0">
+                                        Atur Akun Karyawan
+                                    </button>
+                                </div>
+
                                 <button onclick="savePortalPasswords()" class="w-full py-3 bg-accent-teal hover:bg-sidebar text-white rounded-xl font-bold transition shadow-sm flex items-center justify-center gap-2 text-sm">
                                     <i class="fas fa-key"></i> Simpan Password Portal
                                 </button>
@@ -2118,6 +2148,14 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-sidebar tracking-tight" id="checkout-total-display">Rp 0</h2>
                 </div>
 
+                <div class="mb-4">
+                    <label for="checkout-customer-phone" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nomor HP Pelanggan (Opsional)</label>
+                    <div class="relative">
+                        <i class="fas fa-phone-alt absolute left-3.5 top-3 text-accent-teal text-xs"></i>
+                        <input type="tel" id="checkout-customer-phone" class="w-full pl-9 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-accent-teal focus:bg-white outline-none transition" placeholder="Cth: 0812-3456-7890">
+                    </div>
+                </div>
+
                 <div class="mb-5">
                     <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2.5">Metode Pembayaran</label>
                     <div class="grid grid-cols-3 gap-2.5">
@@ -2177,6 +2215,7 @@
                     <div class="border-b border-dashed border-gray-400 pb-2 mb-3 text-[11px] space-y-0.5">
                         <div>Kasir: <span id="receipt-cashier">Admin</span></div>
                         <div id="receipt-customer-row" class="hidden">Pelanggan: <span id="receipt-customer" class="font-bold">-</span></div>
+                        <div id="receipt-phone-row" class="hidden">No. HP: <span id="receipt-customer-phone" class="font-bold">-</span></div>
                         <div id="receipt-seat-row" class="hidden">Lokasi Duduk: <span id="receipt-seat" class="font-bold">-</span></div>
                         <div id="receipt-unpaid-banner" class="hidden mt-1 text-center font-extrabold border border-dashed border-gray-600 py-0.5 uppercase tracking-wider">*** BELUM BAYAR (TAGIHAN) ***</div>
                     </div>
@@ -2259,10 +2298,16 @@
                     <input type="text" id="edit-trx-customer" class="w-full px-3.5 py-2 bg-amber-50/70 border border-amber-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-400" placeholder="Contoh: Meja 3 / Budi">
                 </div>
 
-                <!-- Lokasi Duduk Pelanggan -->
-                <div>
-                    <label class="block text-xs font-bold text-gray-600 mb-1">Lokasi Duduk Pelanggan</label>
-                    <input type="text" id="edit-trx-seat" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-accent-teal" placeholder="Contoh: Meja 5, Outdoor, Bar, Takeaway...">
+                <!-- Lokasi Duduk & Nomor HP Pelanggan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">Lokasi Duduk Pelanggan</label>
+                        <input type="text" id="edit-trx-seat" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-accent-teal" placeholder="Contoh: Meja 5, Outdoor, Bar...">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">Nomor HP Pelanggan</label>
+                        <input type="tel" id="edit-trx-customer-phone" class="w-full px-3.5 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-accent-teal" placeholder="Contoh: 0812-3456-7890">
+                    </div>
                 </div>
 
                 <!-- Daftar Item Pesanan -->
@@ -2639,6 +2684,14 @@
                     <p class="text-[11px] text-gray-400 mt-1.5">Memudahkan kasir menemukan tagihan saat pelanggan akan membayar di menu <b>Transaksi</b>.</p>
                 </div>
 
+                <div>
+                    <label for="pay-later-customer-phone" class="block text-xs font-bold text-gray-600 mb-1.5">Nomor HP Pelanggan (Opsional)</label>
+                    <div class="relative">
+                        <i class="fas fa-phone-alt absolute left-3.5 top-3 text-gray-400 text-sm"></i>
+                        <input type="tel" id="pay-later-customer-phone" class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-amber-400 focus:bg-white outline-none transition" placeholder="Contoh: 0812-3456-7890">
+                    </div>
+                </div>
+
                 <div class="flex gap-3 pt-1">
                     <button type="button" onclick="closePayLaterModal()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold text-sm transition">Batal</button>
                     <button type="submit" class="flex-1 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-sm transition shadow-sm flex items-center justify-center gap-1.5">
@@ -2797,6 +2850,31 @@
                         <input type="number" id="emp-daily-allowance" min="0" value="0" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-accent-teal outline-none" placeholder="15000">
                     </div>
                 </div>
+
+                <!-- Pengaturan Hak Akses & Password Akun Pribadi Karyawan / Kasir -->
+                <div class="bg-teal-50/60 border border-teal-100 rounded-2xl p-3.5 space-y-3">
+                    <div class="text-[11px] font-extrabold text-sidebar uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fas fa-key text-accent-teal"></i> Akun &amp; Password Login Pribadi
+                    </div>
+                    <div>
+                        <label for="emp-portal-role" class="block text-xs font-bold text-gray-600 mb-1">Hak Akses Portal</label>
+                        <select id="emp-portal-role" class="w-full px-3.5 py-2 bg-white border border-teal-200 rounded-xl text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-accent-teal outline-none">
+                            <option value="karyawan">Karyawan (Portal Absensi)</option>
+                            <option value="kasir">Kasir (Portal Kasir POS + Absensi)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="emp-password-input" class="block text-xs font-bold text-gray-600 mb-1" id="emp-password-label">Password Akun Karyawan</label>
+                        <div class="relative">
+                            <input type="password" id="emp-password-input" class="w-full pl-3.5 pr-10 py-2 bg-white border border-teal-200 rounded-xl text-sm font-semibold text-gray-800 focus:ring-2 focus:ring-accent-teal outline-none" placeholder="Minimal 4 karakter (cth: raka123)">
+                            <button type="button" onclick="togglePasswordVisibility('emp-password-input', this)" class="absolute right-2.5 top-1.5 w-7 h-7 text-gray-400 hover:text-sidebar flex items-center justify-center" title="Tampilkan / Sembunyikan Password">
+                                <i class="far fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                        <p id="emp-password-hint" class="text-[10px] text-gray-500 mt-1">Setiap karyawan/kasir dapat memiliki password login yang berbeda.</p>
+                    </div>
+                </div>
+
                 <div class="flex gap-2.5 pt-2">
                     <button type="button" onclick="closeEmployeeModal()" class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold text-sm transition">Batal</button>
                     <button type="submit" class="flex-1 py-3 bg-sidebar hover:bg-sidebar-dark text-white rounded-xl font-bold text-sm transition shadow-sm flex items-center justify-center gap-1.5">
@@ -3159,10 +3237,22 @@
         ];
 
         const initialEmployees = [
-            { id: 'EMP01', name: 'Raka Pratama', role: 'Head Barista', phone: '0812-1111-2222', salaryType: 'monthly', baseSalary: 2800000, fixedAllowance: 300000, dailyAllowance: 20000, status: 'active' },
-            { id: 'EMP02', name: 'Sinta Dewi', role: 'Kasir & Server', phone: '0812-3333-4444', salaryType: 'monthly', baseSalary: 2200000, fixedAllowance: 200000, dailyAllowance: 15000, status: 'active' },
-            { id: 'EMP03', name: 'Budi Santoso', role: 'Part-Time Barista', phone: '0813-5555-6666', salaryType: 'daily', baseSalary: 110000, fixedAllowance: 0, dailyAllowance: 15000, status: 'active' }
+            { id: 'EMP01', name: 'Raka Pratama', role: 'Head Barista', phone: '0812-1111-2222', salaryType: 'monthly', baseSalary: 2800000, fixedAllowance: 300000, dailyAllowance: 20000, status: 'active', portalRole: 'kasir', password: 'raka123' },
+            { id: 'EMP02', name: 'Sinta Dewi', role: 'Kasir & Server', phone: '0812-3333-4444', salaryType: 'monthly', baseSalary: 2200000, fixedAllowance: 200000, dailyAllowance: 15000, status: 'active', portalRole: 'kasir', password: 'sinta123' },
+            { id: 'EMP03', name: 'Budi Santoso', role: 'Part-Time Barista', phone: '0813-5555-6666', salaryType: 'daily', baseSalary: 110000, fixedAllowance: 0, dailyAllowance: 15000, status: 'active', portalRole: 'karyawan', password: 'budi123' }
         ];
+
+        const normalizeEmployee = (emp) => {
+            const roleText = String(emp?.role || '').toLowerCase();
+            const inferredPortalRole = (emp?.portalRole === 'kasir' || emp?.portalRole === 'karyawan')
+                ? emp.portalRole
+                : (roleText.includes('kasir') || roleText.includes('cashier') ? 'kasir' : 'karyawan');
+            return {
+                ...emp,
+                portalRole: inferredPortalRole,
+                password: emp?.password !== undefined && emp?.password !== null ? String(emp.password) : ''
+            };
+        };
 
         const toLocalDateStr = (dateObjOrStr) => {
             const d = dateObjOrStr instanceof Date ? dateObjOrStr : new Date(dateObjOrStr);
@@ -3228,6 +3318,7 @@
             ],
             cart: [],
             cartSeatLocation: '',
+            cartCustomerPhone: '',
             cartDiscount: 0,
             activePromo: null,
             discountLabel: '',
@@ -3636,7 +3727,7 @@
                 state.closingLogs = data.closingLogs;
             }
             if (Array.isArray(data.employees) && data.employees.length > 0) {
-                state.employees = data.employees;
+                state.employees = data.employees.map(normalizeEmployee);
                 saveLocalHrData();
             }
             if (Array.isArray(data.attendanceLogs)) {
@@ -3695,6 +3786,8 @@
                     ? 'dashboard'
                     : (state.currentUser.role === 'karyawan' ? 'attendance' : 'pos');
                 navigate(state.activeView || defaultView);
+            } else {
+                populatePortalAccountSelect(state.selectedPortalRole || 'kasir');
             }
         }
 
@@ -3895,6 +3988,72 @@
             }
         }
 
+        function populatePortalAccountSelect(role) {
+            const wrap = document.getElementById('portal-account-wrap');
+            const label = document.getElementById('portal-account-label');
+            const select = document.getElementById('portal-account-select');
+            const hint = document.getElementById('portal-account-hint');
+            if (!wrap || !select) return;
+
+            if (role === 'admin') {
+                wrap.classList.add('hidden');
+                return;
+            }
+
+            wrap.classList.remove('hidden');
+            const activeEmps = (state.employees || []).map(normalizeEmployee).filter(e => e.status !== 'inactive');
+
+            if (role === 'kasir') {
+                if (label) label.textContent = 'Pilih Akun Kasir';
+                const kasirEmps = activeEmps.filter(e => e.portalRole === 'kasir');
+                let optionsHtml = kasirEmps.map(e =>
+                    `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.role || 'Kasir')})</option>`
+                ).join('');
+                optionsHtml += `<option value="__default_kasir__">${escapeHtml(state.portalAuth.kasirName || 'Kasir Umum')} (Akun Default)</option>`;
+                select.innerHTML = optionsHtml;
+                if (hint) {
+                    hint.textContent = kasirEmps.length > 0
+                        ? 'Pilih nama kasir Anda lalu masukkan password akun masing-masing.'
+                        : 'Tambahkan karyawan dengan akses Kasir di Master Karyawan untuk password per kasir.';
+                }
+            } else {
+                if (label) label.textContent = 'Pilih Akun Karyawan';
+                let optionsHtml = activeEmps.map(e =>
+                    `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.role || 'Staff')})</option>`
+                ).join('');
+                optionsHtml += `<option value="__default_karyawan__">${escapeHtml(state.portalAuth.karyawanName || 'Karyawan Umum')} (Akun Default)</option>`;
+                select.innerHTML = optionsHtml;
+                if (hint) {
+                    hint.textContent = 'Pilih nama Anda lalu masukkan password pribadi masing-masing untuk absensi.';
+                }
+            }
+
+            handlePortalAccountChange();
+        }
+
+        function handlePortalAccountChange() {
+            const role = state.selectedPortalRole || 'kasir';
+            if (role === 'admin') return;
+            const select = document.getElementById('portal-account-select');
+            const labelEl = document.getElementById('portal-password-label');
+            const errEl = document.getElementById('portal-error-msg');
+            if (errEl) errEl.classList.add('hidden');
+
+            const val = select?.value || '';
+            if (val === '__default_kasir__') {
+                if (labelEl) labelEl.textContent = 'Password Portal Kasir (Default)';
+                return;
+            }
+            if (val === '__default_karyawan__') {
+                if (labelEl) labelEl.textContent = 'Password Portal Karyawan (Default)';
+                return;
+            }
+            const emp = (state.employees || []).find(e => e.id === val);
+            if (emp && labelEl) {
+                labelEl.textContent = `Password Akun ${emp.name}`;
+            }
+        }
+
         function selectPortalRole(role) {
             state.selectedPortalRole = role;
             const btnKasir = document.getElementById('portal-btn-kasir');
@@ -3938,6 +4097,8 @@
                 if (labelEl) labelEl.textContent = 'Password Portal Owner';
                 if (submitTextEl) submitTextEl.textContent = 'Masuk ke Portal Owner';
             }
+
+            populatePortalAccountSelect(role);
         }
 
         function togglePasswordVisibility(inputId, btn) {
@@ -3964,30 +4125,73 @@
             const role = state.selectedPortalRole || 'kasir';
             const pwdInput = document.getElementById('portal-password-input');
             const errEl = document.getElementById('portal-error-msg');
+            const errSpan = errEl?.querySelector('span');
             const entered = (pwdInput?.value || '').trim();
 
-            const expected = role === 'admin'
-                ? String(state.portalAuth.ownerPassword || 'admin123')
-                : (role === 'karyawan'
-                    ? String(state.portalAuth.karyawanPassword || 'karyawan123')
-                    : String(state.portalAuth.kasirPassword || 'kasir123'));
-
-            if (entered !== expected) {
-                if (errEl) errEl.classList.remove('hidden');
-                if (pwdInput) {
-                    pwdInput.focus();
-                    pwdInput.select();
+            if (role === 'admin') {
+                const expectedOwner = String(state.portalAuth.ownerPassword || 'admin123');
+                if (entered !== expectedOwner) {
+                    if (errSpan) errSpan.textContent = 'Password Portal Owner salah! Silakan coba lagi.';
+                    if (errEl) errEl.classList.remove('hidden');
+                    if (pwdInput) { pwdInput.focus(); pwdInput.select(); }
+                    return;
                 }
+                if (errEl) errEl.classList.add('hidden');
+                const userObj = { username: state.portalAuth.ownerName || 'Owner KopiKita', role: 'admin', employeeId: null };
+                login(userObj);
+                showToast(`Selamat datang, ${userObj.username}!`, 'success');
+                return;
+            }
+
+            const selectedAccId = document.getElementById('portal-account-select')?.value || '';
+            const defaultPwd = role === 'karyawan'
+                ? String(state.portalAuth.karyawanPassword || 'karyawan123')
+                : String(state.portalAuth.kasirPassword || 'kasir123');
+
+            if (selectedAccId === '__default_kasir__' || selectedAccId === '__default_karyawan__' || !selectedAccId) {
+                if (entered !== defaultPwd) {
+                    if (errSpan) errSpan.textContent = 'Password salah! Silakan coba lagi.';
+                    if (errEl) errEl.classList.remove('hidden');
+                    if (pwdInput) { pwdInput.focus(); pwdInput.select(); }
+                    return;
+                }
+                if (errEl) errEl.classList.add('hidden');
+                const userObj = role === 'karyawan'
+                    ? { username: state.portalAuth.karyawanName || 'Karyawan', role: 'karyawan', employeeId: null }
+                    : { username: state.portalAuth.kasirName || 'Kasir 1', role: 'kasir', employeeId: null };
+                login(userObj);
+                showToast(`Selamat datang, ${userObj.username}!`, 'success');
+                return;
+            }
+
+            const empRaw = (state.employees || []).find(x => x.id === selectedAccId);
+            if (!empRaw || empRaw.status === 'inactive') {
+                if (errSpan) errSpan.textContent = 'Akun karyawan tidak ditemukan atau nonaktif.';
+                if (errEl) errEl.classList.remove('hidden');
+                return;
+            }
+
+            const emp = normalizeEmployee(empRaw);
+            if (role === 'kasir' && emp.portalRole !== 'kasir') {
+                if (errSpan) errSpan.textContent = `Akun ${emp.name} tidak memiliki hak akses Portal Kasir.`;
+                if (errEl) errEl.classList.remove('hidden');
+                return;
+            }
+
+            const expectedEmpPwd = emp.password ? String(emp.password) : defaultPwd;
+            if (entered !== expectedEmpPwd) {
+                if (errSpan) errSpan.textContent = `Password akun ${emp.name} salah! Silakan coba lagi.`;
+                if (errEl) errEl.classList.remove('hidden');
+                if (pwdInput) { pwdInput.focus(); pwdInput.select(); }
                 return;
             }
 
             if (errEl) errEl.classList.add('hidden');
-            const userObj = role === 'admin'
-                ? { username: state.portalAuth.ownerName || 'Owner KopiKita', role: 'admin' }
-                : (role === 'karyawan'
-                    ? { username: state.portalAuth.karyawanName || 'Karyawan', role: 'karyawan' }
-                    : { username: state.portalAuth.kasirName || 'Kasir 1', role: 'kasir' });
-
+            const userObj = {
+                username: emp.name,
+                role: role,
+                employeeId: emp.id
+            };
             login(userObj);
             showToast(`Selamat datang, ${userObj.username}!`, 'success');
         }
@@ -4854,6 +5058,10 @@
             state.cartSeatLocation = val;
         }
 
+        function updateCartCustomerPhone(val) {
+            state.cartCustomerPhone = val;
+        }
+
         function toggleCartPromo(promoKey) {
             if (state.activePromo === promoKey) {
                 state.activePromo = null;
@@ -4901,10 +5109,13 @@
         function clearCart() {
             state.cart = [];
             state.cartSeatLocation = '';
+            state.cartCustomerPhone = '';
             state.activePromo = null;
             state.discountLabel = '';
             const seatInput = document.getElementById('cart-seat-location');
             if (seatInput) seatInput.value = '';
+            const phoneInput = document.getElementById('cart-customer-phone');
+            if (phoneInput) phoneInput.value = '';
             const discInput = document.getElementById('cart-discount');
             if (discInput) discInput.value = 0;
             updateCartUI();
@@ -5039,6 +5250,8 @@
             }
             const custInput = document.getElementById('pay-later-customer');
             if (custInput) custInput.value = '';
+            const custPhoneInput = document.getElementById('pay-later-customer-phone');
+            if (custPhoneInput) custPhoneInput.value = (state.cartCustomerPhone || '').trim();
 
             const modal = document.getElementById('pay-later-modal');
             const content = document.getElementById('pay-later-modal-content');
@@ -5061,6 +5274,7 @@
             if (state.cart.length === 0) return;
 
             const customerName = (document.getElementById('pay-later-customer')?.value || '').trim();
+            const customerPhone = (document.getElementById('pay-later-customer-phone')?.value || state.cartCustomerPhone || '').trim();
             if (!customerName) {
                 showToast('Harap isi nama pelanggan atau nomor meja!', 'error');
                 return;
@@ -5089,6 +5303,7 @@
                 businessDate: getActiveBusinessDate(),
                 cashier: state.currentUser ? state.currentUser.username : 'Kasir',
                 customerName: customerName,
+                customerPhone: customerPhone,
                 seatLocation: (state.cartSeatLocation || '').trim(),
                 items: serializedItems,
                 subtotal: state.cartTotal + state.cartDiscount,
@@ -5146,6 +5361,8 @@
             document.getElementById('checkout-total-display').textContent = formatCurrency(state.cartTotal);
             document.getElementById('checkout-cash-given').value = '';
             document.getElementById('checkout-change').textContent = 'Rp 0';
+            const coPhoneInput = document.getElementById('checkout-customer-phone');
+            if (coPhoneInput) coPhoneInput.value = (state.cartCustomerPhone || '').trim();
 
             setPaymentMethod('Cash');
 
@@ -5171,6 +5388,8 @@
             document.getElementById('checkout-total-display').textContent = formatCurrency(trx.total);
             document.getElementById('checkout-cash-given').value = '';
             document.getElementById('checkout-change').textContent = 'Rp 0';
+            const coPhoneInput = document.getElementById('checkout-customer-phone');
+            if (coPhoneInput) coPhoneInput.value = (trx.customerPhone || '').trim();
 
             setPaymentMethod('Cash');
 
@@ -5252,6 +5471,7 @@
             }
 
             const change = state.paymentMethod === 'Cash' ? (cash - targetTotal) : 0;
+            const checkoutPhone = (document.getElementById('checkout-customer-phone')?.value || '').trim();
 
             // Mode 1: Pelunasan Pesanan Belum Bayar (Bayar Nanti)
             if (state.settlingTrxId) {
@@ -5262,6 +5482,7 @@
                 trx.method = state.paymentMethod;
                 trx.cash = state.paymentMethod === 'Cash' ? cash : targetTotal;
                 trx.change = change;
+                trx.customerPhone = checkoutPhone || trx.customerPhone || '';
                 trx.cashier = state.currentUser ? state.currentUser.username : trx.cashier;
 
                 gasCall('updateTransaction', { ...trx, date: new Date(trx.date).toISOString() });
@@ -5299,6 +5520,7 @@
                 businessDate: getActiveBusinessDate(),
                 cashier: state.currentUser ? state.currentUser.username : 'Kasir',
                 customerName: '',
+                customerPhone: checkoutPhone || (state.cartCustomerPhone || '').trim(),
                 seatLocation: (state.cartSeatLocation || '').trim(),
                 items: serializedItems,
                 subtotal: state.cartTotal + state.cartDiscount,
@@ -5349,6 +5571,17 @@
                     custRow.classList.remove('hidden');
                 } else {
                     custRow.classList.add('hidden');
+                }
+            }
+
+            const phoneRow = document.getElementById('receipt-phone-row');
+            const phoneEl = document.getElementById('receipt-customer-phone');
+            if (phoneRow && phoneEl) {
+                if (trx.customerPhone) {
+                    phoneEl.textContent = trx.customerPhone;
+                    phoneRow.classList.remove('hidden');
+                } else {
+                    phoneRow.classList.add('hidden');
                 }
             }
 
@@ -5483,6 +5716,9 @@
                 : '';
             const customerLineHtml = trx.customerName
                 ? `<div style="font-size:10.5px;">Pelanggan: <b>${escapeHtml(trx.customerName)}</b></div>`
+                : '';
+            const customerPhoneLineHtml = trx.customerPhone
+                ? `<div style="font-size:10.5px;">No. HP: <b>${escapeHtml(trx.customerPhone)}</b></div>`
                 : '';
             const seatLineHtml = trx.seatLocation
                 ? `<div style="font-size:10.5px;">Lokasi Duduk: <b>${escapeHtml(trx.seatLocation)}</b></div>`
@@ -5656,6 +5892,7 @@
         </div>
         <div style="font-size:10.5px;">Kasir: ${escapeHtml(trx.cashier)}</div>
         ${customerLineHtml}
+        ${customerPhoneLineHtml}
         ${seatLineHtml}
         ${unpaidNoticeHtml}
         <div class="divider"></div>
@@ -5809,6 +6046,7 @@
             lines.push(padPair(formatDate(trx.date), trx.id));
             lines.push('Kasir: ' + cleanText(trx.cashier));
             if (trx.customerName) lines.push('Pelanggan: ' + cleanText(trx.customerName));
+            if (trx.customerPhone) lines.push('No. HP: ' + cleanText(trx.customerPhone));
             if (trx.seatLocation) lines.push('Lokasi: ' + cleanText(trx.seatLocation));
             if (trx.status === 'unpaid') lines.push(centerLine('*** BELUM BAYAR ***'));
             lines.push(sep);
@@ -6212,6 +6450,7 @@
             pushText(padPair(formatDate(trx.date), trx.id));
             pushText('Kasir: ' + sanitizeAscii(trx.cashier));
             if (trx.customerName) pushText('Pelanggan: ' + sanitizeAscii(trx.customerName));
+            if (trx.customerPhone) pushText('No. HP: ' + sanitizeAscii(trx.customerPhone));
             if (trx.seatLocation) pushText('Lokasi: ' + sanitizeAscii(trx.seatLocation));
             if (trx.status === 'unpaid') {
                 pushBytes([0x1B, 0x61, 0x01, 0x1B, 0x45, 0x01]);
@@ -6351,7 +6590,7 @@
                 showToast('Tidak ada data transaksi untuk diekspor.', 'info');
                 return;
             }
-            const headers = ['No_Trx', 'Hari_Operasional', 'Tanggal', 'Kasir', 'Pelanggan', 'Lokasi_Duduk', 'Item', 'Subtotal', 'Diskon', 'Keterangan_Diskon', 'Total', 'Metode', 'Status', 'Alasan_Batal'];
+            const headers = ['No_Trx', 'Hari_Operasional', 'Tanggal', 'Kasir', 'Pelanggan', 'No_HP_Pelanggan', 'Lokasi_Duduk', 'Item', 'Subtotal', 'Diskon', 'Keterangan_Diskon', 'Total', 'Metode', 'Status', 'Alasan_Batal'];
             const escCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
 
             const rows = list.map(t => {
@@ -6362,6 +6601,7 @@
                     formatDate(t.date),
                     t.cashier,
                     t.customerName || '',
+                    t.customerPhone || '',
                     t.seatLocation || '',
                     itemDesc,
                     t.subtotal,
@@ -7728,6 +7968,7 @@
                     <td class="py-3.5 px-5 max-w-xs">
                         <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                             ${t.customerName ? `<span class="text-xs font-extrabold text-amber-800"><i class="fas fa-user text-[10px] mr-1"></i>${escapeHtml(t.customerName)}</span>` : ''}
+                            ${t.customerPhone ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200/70 text-[10px] font-bold"><i class="fas fa-phone-alt text-[9px]"></i>${escapeHtml(t.customerPhone)}</span>` : ''}
                             ${t.seatLocation ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 text-sidebar border border-teal-200/70 text-[10px] font-bold"><i class="fas fa-chair text-[9px]"></i>${escapeHtml(t.seatLocation)}</span>` : ''}
                         </div>
                         <div class="font-semibold text-gray-800 text-xs">${t.items.length} Macam (${itemCount} Item)</div>
@@ -8152,6 +8393,7 @@
                 id: trx.id,
                 status: trx.status || 'completed',
                 customerName: trx.customerName || '',
+                customerPhone: trx.customerPhone || '',
                 seatLocation: trx.seatLocation || '',
                 originalItems: JSON.parse(JSON.stringify(trx.items)),
                 items: JSON.parse(JSON.stringify(trx.items)),
@@ -8166,6 +8408,8 @@
             document.getElementById('edit-trx-cash').value = state.editTrxDraft.cash;
             const seatEditInput = document.getElementById('edit-trx-seat');
             if (seatEditInput) seatEditInput.value = trx.seatLocation || '';
+            const phoneEditInput = document.getElementById('edit-trx-customer-phone');
+            if (phoneEditInput) phoneEditInput.value = trx.customerPhone || '';
             const custWrap = document.getElementById('edit-trx-customer-wrap');
             const custInput = document.getElementById('edit-trx-customer');
             const methodWrap = document.getElementById('edit-trx-method-wrap');
@@ -8423,6 +8667,7 @@
             if (isUnpaid || trx.customerName) {
                 trx.customerName = custVal || trx.customerName || '';
             }
+            trx.customerPhone = (document.getElementById('edit-trx-customer-phone')?.value || '').trim();
             trx.seatLocation = (document.getElementById('edit-trx-seat')?.value || '').trim();
             trx.items = JSON.parse(JSON.stringify(state.editTrxDraft.items));
             trx.subtotal = subtotal;
@@ -9465,7 +9710,7 @@
                 if (rawEmps) {
                     const parsed = JSON.parse(rawEmps);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        state.employees = parsed;
+                        state.employees = parsed.map(normalizeEmployee);
                     }
                 }
                 const rawAtt = localStorage.getItem(ATTENDANCE_STORAGE_KEY);
@@ -9559,8 +9804,16 @@
                 select.innerHTML = activeEmps.length === 0
                     ? `<option value="">Belum ada karyawan aktif</option>`
                     : activeEmps.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)} (${escapeHtml(e.role || 'Staff')})</option>`).join('');
-                if (prevVal && activeEmps.some(e => e.id === prevVal)) {
-                    select.value = prevVal;
+
+                const loggedEmpId = state.currentUser && state.currentUser.employeeId ? state.currentUser.employeeId : null;
+                if (loggedEmpId && activeEmps.some(e => e.id === loggedEmpId)) {
+                    select.value = loggedEmpId;
+                    select.disabled = state.currentUser.role === 'karyawan';
+                } else {
+                    select.disabled = false;
+                    if (prevVal && activeEmps.some(e => e.id === prevVal)) {
+                        select.value = prevVal;
+                    }
                 }
             }
 
@@ -10089,13 +10342,20 @@
             });
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-gray-400 font-medium">Belum ada data karyawan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-gray-400 font-medium">Belum ada data karyawan.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = list.map(emp => {
+            tbody.innerHTML = list.map(rawEmp => {
+                const emp = normalizeEmployee(rawEmp);
                 const isActive = emp.status !== 'inactive';
                 const schemeLabel = emp.salaryType === 'daily' ? 'Harian' : 'Bulanan';
+                const accessBadge = emp.portalRole === 'kasir'
+                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 text-[10px] font-extrabold"><i class="fas fa-cash-register text-[9px]"></i> Kasir + Absen</span>'
+                    : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-100 text-sky-700 text-[10px] font-extrabold"><i class="fas fa-camera text-[9px]"></i> Absensi</span>';
+                const pwdBadge = emp.password
+                    ? '<div class="text-[10px] text-emerald-600 font-bold mt-0.5"><i class="fas fa-lock text-[9px] mr-1"></i>Password Pribadi</div>'
+                    : '<div class="text-[10px] text-gray-400 font-medium mt-0.5"><i class="fas fa-unlock text-[9px] mr-1"></i>Default Portal</div>';
                 return `
                 <tr class="hover:bg-teal-50/30 transition">
                     <td class="py-3.5 px-4 text-xs font-bold text-gray-500">${escapeHtml(emp.id)}</td>
@@ -10104,6 +10364,10 @@
                         <div class="text-[11px] text-gray-400">${escapeHtml(emp.phone || '-')}</div>
                     </td>
                     <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold">${escapeHtml(emp.role || 'Staff')}</span></td>
+                    <td class="py-3.5 px-4">
+                        <div>${accessBadge}</div>
+                        ${pwdBadge}
+                    </td>
                     <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${emp.salaryType === 'daily' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}">${schemeLabel}</span></td>
                     <td class="py-3.5 px-4 text-right font-extrabold text-sidebar">${formatCurrency(emp.baseSalary)}</td>
                     <td class="py-3.5 px-4 text-right font-semibold text-gray-700">${formatCurrency(emp.fixedAllowance || 0)}</td>
@@ -10135,9 +10399,14 @@
 
         function openEmployeeModal(empId = null) {
             const title = document.getElementById('emp-modal-title');
+            const pwdInput = document.getElementById('emp-password-input');
+            const pwdHint = document.getElementById('emp-password-hint');
+            if (pwdInput) pwdInput.type = 'password';
+
             if (empId) {
-                const emp = (state.employees || []).find(e => e.id === empId);
-                if (!emp) return;
+                const rawEmp = (state.employees || []).find(e => e.id === empId);
+                if (!rawEmp) return;
+                const emp = normalizeEmployee(rawEmp);
                 if (title) title.innerHTML = '<i class="fas fa-user-edit"></i> Edit Karyawan';
                 document.getElementById('emp-edit-id').value = emp.id;
                 document.getElementById('emp-name-input').value = emp.name || '';
@@ -10148,6 +10417,17 @@
                 document.getElementById('emp-base-salary').value = emp.baseSalary || 0;
                 document.getElementById('emp-fixed-allowance').value = emp.fixedAllowance || 0;
                 document.getElementById('emp-daily-allowance').value = emp.dailyAllowance || 0;
+                const portalRoleEl = document.getElementById('emp-portal-role');
+                if (portalRoleEl) portalRoleEl.value = emp.portalRole || 'karyawan';
+                if (pwdInput) {
+                    pwdInput.value = '';
+                    pwdInput.placeholder = emp.password ? 'Kosongkan jika tidak ingin mengubah password' : 'Isi password pribadi (min. 4 karakter)';
+                }
+                if (pwdHint) {
+                    pwdHint.textContent = emp.password
+                        ? 'Password pribadi sudah diatur. Isi kolom di atas hanya jika ingin menggantinya.'
+                        : 'Belum memiliki password pribadi (masih memakai password default portal).';
+                }
             } else {
                 if (title) title.innerHTML = '<i class="fas fa-user-plus"></i> Tambah Karyawan';
                 document.getElementById('emp-edit-id').value = '';
@@ -10159,6 +10439,15 @@
                 document.getElementById('emp-base-salary').value = '';
                 document.getElementById('emp-fixed-allowance').value = 0;
                 document.getElementById('emp-daily-allowance').value = 15000;
+                const portalRoleEl = document.getElementById('emp-portal-role');
+                if (portalRoleEl) portalRoleEl.value = 'karyawan';
+                if (pwdInput) {
+                    pwdInput.value = '';
+                    pwdInput.placeholder = 'Minimal 4 karakter (cth: raka123)';
+                }
+                if (pwdHint) {
+                    pwdHint.textContent = 'Buat password pribadi unik untuk karyawan/kasir ini.';
+                }
             }
             updateEmployeeSalaryLabel();
 
@@ -10186,9 +10475,21 @@
             const baseSalary = parseInt(document.getElementById('emp-base-salary').value, 10) || 0;
             const fixedAllowance = parseInt(document.getElementById('emp-fixed-allowance').value, 10) || 0;
             const dailyAllowance = parseInt(document.getElementById('emp-daily-allowance').value, 10) || 0;
+            const portalRole = document.getElementById('emp-portal-role')?.value === 'kasir' ? 'kasir' : 'karyawan';
+            const enteredPassword = (document.getElementById('emp-password-input')?.value || '').trim();
 
             if (!name) {
                 showToast('Nama karyawan wajib diisi!', 'error');
+                return;
+            }
+
+            if (enteredPassword && enteredPassword.length < 4) {
+                showToast('Password akun karyawan minimal 4 karakter!', 'error');
+                return;
+            }
+
+            if (!editId && !enteredPassword) {
+                showToast('Harap isi password akun pribadi untuk karyawan baru (minimal 4 karakter)!', 'error');
                 return;
             }
 
@@ -10196,19 +10497,28 @@
             if (editId) {
                 const idx = state.employees.findIndex(x => x.id === editId);
                 if (idx > -1) {
-                    savedEmp = { ...state.employees[idx], name, role, phone, salaryType, status, baseSalary, fixedAllowance, dailyAllowance };
+                    const prevEmp = normalizeEmployee(state.employees[idx]);
+                    const finalPassword = enteredPassword || prevEmp.password || '';
+                    savedEmp = normalizeEmployee({
+                        ...prevEmp,
+                        name, role, phone, salaryType, status, baseSalary, fixedAllowance, dailyAllowance,
+                        portalRole,
+                        password: finalPassword
+                    });
                     state.employees[idx] = savedEmp;
-                    showToast(`Data karyawan "${name}" diperbarui!`, 'success');
+                    showToast(`Data & akun karyawan "${name}" diperbarui!`, 'success');
                 }
             } else {
                 const nums = state.employees.map(x => parseInt(String(x.id).replace(/\D/g, ''), 10)).filter(n => !isNaN(n));
                 const nextNum = nums.length > 0 ? Math.max(...nums) + 1 : 1;
-                savedEmp = {
+                savedEmp = normalizeEmployee({
                     id: 'EMP' + String(nextNum).padStart(2, '0'),
-                    name, role, phone, salaryType, status, baseSalary, fixedAllowance, dailyAllowance
-                };
+                    name, role, phone, salaryType, status, baseSalary, fixedAllowance, dailyAllowance,
+                    portalRole,
+                    password: enteredPassword
+                });
                 state.employees.push(savedEmp);
-                showToast(`Karyawan "${name}" berhasil ditambahkan!`, 'success');
+                showToast(`Karyawan "${name}" & password akun berhasil ditambahkan!`, 'success');
             }
 
             saveLocalHrData();
